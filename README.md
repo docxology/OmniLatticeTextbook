@@ -200,13 +200,18 @@ mocks.
 
 ## Output formats
 
-The book renders to **PDF, HTML, EPUB, and DOCX** (`render.formats` in
-`config.yaml`). The 31 inline Mermaid diagrams in the chapters (plus the
-format-gallery appendix) embed as images when a Chrome binary is reachable
-by `mmdc` — on this machine a local, git-ignored `.puppeteer.json` at the
-project root points Puppeteer at Chrome — and degrade gracefully to fenced
-code blocks otherwise. See
-[`docs/visualization_guide.md`](docs/visualization_guide.md).
+The [manuscript configuration](docs/manuscript/config.yaml) enables **PDF,
+HTML, EPUB, and DOCX**. Follow the [pinned build guide](docs/rendering.md)
+to build a fresh edition in `output/`.
+
+For the earlier edition, read the
+[retained combined PDF](rendered/build-snapshot/pdf/OmniLatticeTextbook_combined.pdf)
+or open the [retained HTML file](rendered/build-snapshot/web/index.html)
+from a local checkout with the snapshot's companion files.
+
+In the [verified pinned replay](https://github.com/docxology/OmniLatticeTextbook/issues/10),
+the PDF contains all 36 inline Mermaid diagrams. HTML shows the 36 Mermaid
+source blocks. The DOCX and EPUB omit those inline diagrams.
 
 ## License
 
