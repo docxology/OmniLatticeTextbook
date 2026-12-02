@@ -85,13 +85,12 @@ From this project root:
 ```bash
 uv run --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90
 uv run python scripts/scaffold_chapter.py
-uv run python scripts/generate_figures.py
-uv run python scripts/generate_diagrams.py
 uv run python scripts/audit_textbook_quality.py --require-complete
 ```
 
-Use the [pinned build guide](rendering.md) for rendering and validation in
-an isolated Template checkout.
+Use the [pinned build guide](rendering.md) to regenerate release figures with
+the locked Python 3.14 textbook environment and to render and validate the
+book in an isolated Template checkout.
 
 ## Standalone vs. monorepo boundary
 
