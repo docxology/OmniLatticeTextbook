@@ -332,6 +332,8 @@ The error-bar figure [@fig:gallery_errorbar] visualises this kind of data:
 
 ---
 
+\clearpage
+
 ## 11. Pedagogical blocks
 
 These are the reusable teaching elements chapters draw on.
