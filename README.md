@@ -130,7 +130,9 @@ OmniLatticeTextbook/
 ## Quick start
 
 All commands assume `uv` (never `pip`/`npm`). Standalone commands run from
-this project root; rendering runs from the monorepo root as shown above.
+this project root. Use the [locked figure workflow](docs/rendering.md#recompute-figures-and-check-the-model-examples)
+to regenerate assets for a retained build and the pinned Template checkout
+described in that guide to render the book.
 
 ```bash
 # 1. Install dependencies
@@ -140,14 +142,10 @@ uv sync
 #    (no-op for this filled book; used when you grow the structure)
 uv run python scripts/scaffold_chapter.py
 
-# 3. Regenerate the deterministic figures and diagrams
-uv run python scripts/generate_figures.py
-uv run python scripts/generate_diagrams.py
-
-# 4. Run the test suite with coverage (must collect >0 tests, ≥90% coverage)
+# 3. Run the test suite with coverage (must collect >0 tests, ≥90% coverage)
 uv run --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90
 
-# 5. Filled-manuscript gate (zero stubs in audited sections)
+# 4. Filled-manuscript gate (zero stubs in audited sections)
 uv run python scripts/audit_textbook_quality.py --require-complete
 ```
 

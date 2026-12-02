@@ -5,9 +5,10 @@ matter, part and chapter order, labs, question banks, glossary and appendices.
 The pinned renderer reads that configuration and its companion files. The
 [retained build](../rendered/README.md) records an earlier edition.
 
-Use uv, Python 3.14 for the Template environment, Pandoc 3.14 with a
-matching pandoc-crossref, XeLaTeX, BibTeX and Poppler. Install Linux
-Libertine, Linux Biolinum and DejaVu Sans Mono and the TeX packages in the
+Use uv and CPython 3.14.10 for the Template environment. The renderer also
+needs Pandoc 3.14 with a matching pandoc-crossref, XeLaTeX, BibTeX and
+Poppler. Install Linux Libertine, Linux Biolinum and DejaVu Sans Mono and
+the TeX packages in the
 [preamble](manuscript/preamble.md), including `soul` for the shared renderer and the TeX distribution's `tufte.bst`
 bibliography style.
 Inline diagrams require Mermaid CLI 12.2.0 (`mmdc`) and a compatible Chrome
@@ -29,6 +30,8 @@ source_checkout="$(pwd -P)"
 source_commit="$(git rev-parse HEAD)"
 scratch="$(mktemp -d)"
 renderer="$scratch/template"
+renderer_runtime=3.14.10
+renderer_env="$renderer/.venv"
 project="$renderer/projects/working/OmniLatticeTextbook"
 
 git clone https://github.com/docxology/template.git "$renderer"
@@ -43,21 +46,24 @@ cp -a rendered/build-snapshot/figures/. output/figures/
 ln -s ../output docs/output
 
 cd "$renderer"
-uv sync --locked --python 3.14
+UV_PROJECT_ENVIRONMENT="$renderer_env" uv sync --locked --python "$renderer_runtime"
+renderer_python="$renderer_env/bin/python"
+test "$("$renderer_python" --version)" = "Python $renderer_runtime"
 cd "$project"
-PYTHONPATH=src "$renderer/.venv/bin/python" - <<'PYTHON'
+PYTHONPATH=src "$renderer_python" - <<'PYTHON'
 from pathlib import Path
 from visualization.registry import write_figure_registry
 
 write_figure_registry(Path("docs/manuscript"), Path("output/figures"))
 PYTHON
-"$renderer/.venv/bin/python" scripts/analysis.py
+"$renderer_python" scripts/analysis.py
 cd "$renderer"
 unset NODE_PATH NODE_OPTIONS
-uv run --no-sync python scripts/pipeline/stage_03_render.py \
+UV_PROJECT_ENVIRONMENT="$renderer_env" uv run --no-sync --python "$renderer_runtime" \
+  python scripts/pipeline/stage_03_render.py \
   --skip-manuscript-hydration --project working/OmniLatticeTextbook
-uv run --no-sync python scripts/pipeline/stage_04_validate.py \
-  --project working/OmniLatticeTextbook
+UV_PROJECT_ENVIRONMENT="$renderer_env" uv run --no-sync --python "$renderer_runtime" \
+  python scripts/pipeline/stage_04_validate.py --project working/OmniLatticeTextbook
 printf '%s\n' "$project/output"
 ```
 
@@ -77,10 +83,34 @@ original records and URLs; web and office editions use Pandoc's citations.
 
 ## Recompute figures and check the model examples
 
-The [visualization guide](visualization_guide.md) explains the standalone
-figure and diagram scripts. To regenerate all assets, run them in a separate
-worktree because the figure producer also writes the configured cover in
-`docs/manuscript/assets/cover/`. Keep the retained snapshot intact.
+Use the locked CPython 3.14.10 textbook environment to recompute figures for a
+retained build. The plotting dependencies selected by the Python 3.15
+development environment can produce different image dimensions.
+Run from a separate worktree because the figure producer also writes the
+configured cover in `docs/manuscript/assets/cover/`. The [visualization
+guide](visualization_guide.md) explains the producers.
+
+```bash
+figure_env="$(mktemp -d)/venv"
+UV_PROJECT_ENVIRONMENT="$figure_env" uv sync --locked --python 3.14.10 --extra visuals
+"$figure_env/bin/python" - <<'PYTHON'
+import sys
+from importlib.metadata import version
+
+expected = {
+    "contourpy": "1.3.3",
+    "kiwisolver": "1.5.0",
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.6",
+    "pyyaml": "6.0.3",
+}
+observed = {name: version(name) for name in expected}
+if sys.version_info[:3] != (3, 14, 10) or observed != expected:
+    raise SystemExit(f"Unexpected figure environment {sys.version}, {observed}")
+PYTHON
+"$figure_env/bin/python" scripts/generate_figures.py
+"$figure_env/bin/python" scripts/generate_diagrams.py
+```
 
 From a textbook checkout, use the local tools for the complete-manuscript
 audit and model fixtures.
