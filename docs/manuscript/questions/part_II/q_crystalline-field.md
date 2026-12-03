@@ -23,11 +23,11 @@ Linked chapter: [@sec:part_II_crystalline-field].
    $v_2 = \Phi^2 v_0 = 2.618034 \times 10 = 26.180340$; the distance facet is
    held fixed, so $\tau_2 = \tau_0/\Phi^2 = 10/2.618034 = 3.819660$.)*
 5. Compute $\Omega_{10}\,\Omega_0^{-1}$ under both octave conventions and give
-   the factor between them. *(Answer: exponent convention
-   $\Phi^{10} \times 10 = 179.44272$ for $\Omega_0 = 10$; subscript convention
-   $\varphi_{\mathrm{fib}}(10)\times 10 = (89/55)\times 10 = 16.18182$; the
-   factor is $\approx 11.09$. The tested function
-   `textbook.models.octave_term(omega0, n, convention)` implements both.)*
+   the factor between them. *(Answer: the base $\Omega_0$ cancels. The exponent
+   convention gives $\Phi^{10} \approx 122.991869$. The subscript convention
+   gives $\varphi_{\mathrm{fib}}(10) = 89/55 \approx 1.618182$. The exponent
+   result is about $76.006211$ times the subscript result. Check either with
+   `textbook.models.octave_term(1.0, 10, convention)`.)*
 6. At $T = 300\,\mathrm{K}$, what does one access booked against the Landauer
    rail cost, and which corpus clause prices it? *(Answer:
    $E_{\min} = (1.380649\times 10^{-23})(300)(\ln 2) \approx 2.87\times

@@ -36,7 +36,7 @@ claims:
   artifact_path: docs/manuscript/part_II/crystalline-field.md
 - claim_id: num-evidence-455-part-ii-crystalline-field-md
   kind: number
-  value: '179.44272'
+  value: '1229.91869'
   source: docs/manuscript/part_II/crystalline-field.md displayed value
   source_tier: project_source
   freshness: active
@@ -757,14 +757,14 @@ claims:
   artifact_path: docs/manuscript/questions/part_II/q_crystalline-field.md
 - claim_id: num-evidence-662-questions-part-ii-q-crystalline-field-md
   kind: number
-  value: '179.44272'
+  value: '122.991869'
   source: docs/manuscript/questions/part_II/q_crystalline-field.md displayed value
   source_tier: project_source
   freshness: active
   artifact_path: docs/manuscript/questions/part_II/q_crystalline-field.md
 - claim_id: num-evidence-663-questions-part-ii-q-crystalline-field-md
   kind: number
-  value: '16.18182'
+  value: '1.618182'
   source: docs/manuscript/questions/part_II/q_crystalline-field.md displayed value
   source_tier: project_source
   freshness: active
@@ -1098,3 +1098,24 @@ claims:
   source_tier: project_source
   freshness: active
   artifact_path: docs/manuscript/questions/part_III/q_y-chromosome.md
+- claim_id: crystalline-field-tenth-octave-chapter-factor
+  kind: number
+  value: '76.006211'
+  source: docs/manuscript/part_II/crystalline-field.md displayed value
+  source_tier: project_source
+  freshness: active
+  artifact_path: docs/manuscript/part_II/crystalline-field.md
+- claim_id: crystalline-field-tenth-octave-lab-factor
+  kind: number
+  value: '76.006211'
+  source: docs/manuscript/labs/part_II/lab_crystalline-field.md displayed value
+  source_tier: project_source
+  freshness: active
+  artifact_path: docs/manuscript/labs/part_II/lab_crystalline-field.md
+- claim_id: crystalline-field-tenth-octave-question-factor
+  kind: number
+  value: '76.006211'
+  source: docs/manuscript/questions/part_II/q_crystalline-field.md displayed value
+  source_tier: project_source
+  freshness: active
+  artifact_path: docs/manuscript/questions/part_II/q_crystalline-field.md

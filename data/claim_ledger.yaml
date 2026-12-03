@@ -1079,14 +1079,14 @@ claims:
   artifact_path: docs/manuscript/labs/part_II/lab_crystalline-field.md
 - claim_id: num-evidence-252-labs-part-ii-lab-crystalline-field-md
   kind: number
-  value: '17.944272'
+  value: '122.991869'
   source: docs/manuscript/labs/part_II/lab_crystalline-field.md displayed value
   source_tier: project_source
   freshness: active
   artifact_path: docs/manuscript/labs/part_II/lab_crystalline-field.md
 - claim_id: num-evidence-253-labs-part-ii-lab-crystalline-field-md
   kind: number
-  value: '179.44272'
+  value: '1229.91869'
   source: docs/manuscript/labs/part_II/lab_crystalline-field.md displayed value
   source_tier: project_source
   freshness: active

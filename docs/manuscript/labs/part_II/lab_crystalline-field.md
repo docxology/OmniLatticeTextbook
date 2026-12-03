@@ -50,10 +50,10 @@ retirement and not a Landauer re-derivation; keep that scope in view throughout
    results should match the chapter's ladder table:
    $(16.180340,\ 6.180340)$, $(26.180340,\ 3.819660)$, $(42.360680,\ 2.360680)$.
 3. **Check the convention split.** For $n = 10$, compute the subscript ladder
-   $\varphi_{\mathrm{fib}}(10)\,v_0 = (89/55)\times 10 = 16.18182$ and compare
-   with the exponent ladder $17.944272 \times 10 = 179.44272$. Note the factor
-   of $\approx 11.09$ — this is why `octave_term` requires an explicit
-   `convention` flag.
+   $\varphi_{\mathrm{fib}}(10)\,v_0 = (89/55)\times 10 \approx 16.18182$.
+   Then use $\Phi^{10} \approx 122.991869$ to obtain
+   $\Phi^{10}\,v_0 \approx 1229.91869$ for the exponent ladder. Divide the
+   unrounded results to get a factor of about $76.006211$.
 4. **Verify against the tested backbone.** In a Python session with the
    textbook package installed, run the workflow below and confirm each printed
    value against your hand results from steps 2–3.
@@ -90,7 +90,7 @@ for n in (1, 2, 3):
     print(n, v_n, tau_n)
 
 # Convention split at n = 10:
-print(octave_term(10.0, 10, "exponent"))     # -> 179.44272  (Phi^10 * 10)
+print(octave_term(10.0, 10, "exponent"))     # -> 1229.91869 (Phi^10 * 10)
 print(octave_term(10.0, 10, "subscript"))    # -> 16.18182   (fib ratio 89/55 * 10)
 ```
 
@@ -99,7 +99,7 @@ print(octave_term(10.0, 10, "subscript"))    # -> 16.18182   (fib ratio 89/55 * 
 A short lab note containing: (a) the reference engine's observed output with
 your pre-run prediction beside it; (b) the three-row ladder table with zero
 residuals; (c) the $n=10$ convention split with the factor
-$\approx 11.09$; and (d) your one-sentence Landauer filing statement with the
+$\approx 76.006211$; and (d) your one-sentence Landauer filing statement with the
 scope disclaimer quoted verbatim from the source.
 
 ## Reflection
