@@ -17,6 +17,7 @@ If you are new here, read these in order.
 
 | Guide | Read it to learn |
 | --- | --- |
+| [Manuscript and practice map](manuscript/README.md) | Explore the chapter parts and their companion labs. |
 | [Pinned render guide](rendering.md) | Build and validate a fresh edition from a clean checkout. |
 | [Publication and provenance](publication.md) | Citation metadata and the retained textbook editions. |
 | [`architecture.md`](architecture.md) | The two-layer + thin-orchestrator design as applied here: `config.yaml` as source of truth, the `src/textbook` engine, visualization + mermaid, render-time hydration, and the data flow into the rendered book. |

@@ -1,8 +1,20 @@
 # Manuscript Directory
 
-This directory holds the **content** of the textbook — the Markdown the renderer
-turns into a PDF. Everything here is driven by one file, [`config.yaml`](config.yaml),
-which is the single source of truth for the book's structure.
+This directory holds the authored textbook. The pinned renderer builds
+PDF, HTML, DOCX, and EPUB from the structure in [config.yaml](config.yaml).
+
+## Browse the chapter parts and labs
+
+| Part | Companion exercises |
+| --- | --- |
+| [Part 0 · Orientation and Methods](part_0/README.md) | [Reading the register](labs/part_0/README.md) |
+| [Part I · Foundations](part_I/README.md) | [Arithmetic and equilibrium](labs/part_I/README.md) |
+| [Part II · Core Systems](part_II/README.md) | [Comparing worked models](labs/part_II/README.md) |
+| [Part III · Implementations and Frontiers](part_III/README.md) | [Fixtures and evidence](labs/part_III/README.md) |
+
+Start from the [lab index](labs/README.md) for the exercise structure and the
+[question-bank index](questions/README.md) for practice. Use the [authoring guide](../authoring_guide.md)
+and the scoped contributor guides when you change a chapter or exercise.
 
 ## Layout
 
@@ -58,11 +70,18 @@ checkout. The [retained edition](../../rendered/README.md) records the
 earlier build. The [manuscript status](../manuscript_status.md) records
 content and evidence scope.
 
+The documented renderer pin displays all 36 inline Mermaid diagrams in PDF.
+Its HTML reader displays the Mermaid source blocks, and the DOCX and EPUB
+readers omit those inline diagrams. The [verified compatibility replay](https://github.com/docxology/OmniLatticeTextbook/issues/10#issuecomment-7380379455)
+shows all 36 in each reader on a signed compatible Template revision. The
+[Template release gate](https://github.com/docxology/template/issues/373) tracks the reader support needed for
+the canonical recipe.
+
 ## Validating as You Write
 
 ```bash
 # Structural contract + stub accounting
-uv run python scripts/audit_textbook_quality.py
+uv run python scripts/audit_textbook_quality.py --require-complete
 
 # Manuscript-integrity tests (headings, labels, citations, glossary anchors)
 uv run --extra dev python -m pytest tests/test_manuscript_integrity.py -v
