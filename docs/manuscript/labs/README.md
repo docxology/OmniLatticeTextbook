@@ -4,6 +4,15 @@ Hands-on activities, one per chapter. Each lab bridges a chapter's concepts to a
 concrete, computational exercise using the tested helpers in
 [`src/textbook/models.py`](../../../src/textbook/models.py).
 
+## Choose a part
+
+- [Part 0](part_0/README.md) introduces the register and its octave conventions.
+- [Part I](part_I/README.md) checks ratios, primes, and equilibrium examples.
+- [Part II](part_II/README.md) compares the worked models and their inputs.
+- [Part III](part_III/README.md) checks address and finite-set fixtures and reviews evidence.
+
+The [manuscript index](../README.md) connects the exercises to the readings.
+
 ## Convention
 
 - **One lab per chapter.** A chapter with stem `<stem>` in part `<part>` has a
@@ -27,7 +36,7 @@ structure.
 ## Adding or editing a lab
 
 1. ensure the lab is listed under `appendices.labs` for its part in
-   [`../config.yaml`](../../../docs/manuscript/config.yaml);
+   [`../config.yaml`](../config.yaml);
 2. run `uv run python scripts/scaffold_chapter.py` to materialise any missing file;
 3. fill the stubs and wire a real computation into the workflow block;
 4. run `uv run python scripts/audit_textbook_quality.py` and
