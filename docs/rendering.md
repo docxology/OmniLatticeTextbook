@@ -81,6 +81,19 @@ Slides are disabled in the configuration. The PDF uses numeric citations to
 disambiguate the same-author, same-year corpus. The bibliography retains all
 original records and URLs; web and office editions use Pandoc's citations.
 
+## Replay the four-reader diagram check
+
+For a compatibility replay of textbook source `b864247c014ba77d4034cbc155fc903fa0a3a39e`,
+use the build above with signed Template commit
+`e930af3aab8695b1986089775b4b3a4fdc42f623` in the renderer checkout command
+and install its locked core environment with `uv sync --locked --no-dev`.
+The replay used CPython 3.14.10, Mermaid CLI 12.2.0, Puppeteer 25.16.0
+and Chrome Headless Shell 156.0.8078.47. The PDF, HTML, DOCX and EPUB each
+contained all 36 inline diagrams, and Stage 04 passed all nine checks.
+The commit records the renderer used for this verification. The issue
+comment records the reader hashes and the remaining PDF glyph issue.
+[Verification and digests](https://github.com/docxology/OmniLatticeTextbook/issues/10#issuecomment-7361759306)
+
 ## Recompute figures and check the model examples
 
 Use the locked CPython 3.14.10 textbook environment to recompute figures for a
