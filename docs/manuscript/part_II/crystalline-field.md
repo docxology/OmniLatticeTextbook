@@ -136,10 +136,9 @@ readings, so we state both and never blur them:
 - **Subscript convention:** $\Omega_n = \varphi_{\mathrm{fib}}(n)\,\Omega_0$,
   where $\varphi_{\mathrm{fib}}(n)$ is the $n$-th Fibonacci ratio. The ratios
   converge to $\Phi$ slowly: $\varphi_{\mathrm{fib}}(5) = 8/5 = 1.6$ and
-  $\varphi_{\mathrm{fib}}(10) = 89/55 \approx 1.618182$. At $n = 10$ the two
-  conventions already differ by more than an order of magnitude
-  ($1.618182\,\Omega_0$ versus $17.944272\,\Omega_0$), so the convention flag is
-  load-bearing, not cosmetic.
+  $\varphi_{\mathrm{fib}}(10) = 89/55 \approx 1.618182$. At $n = 10$, the
+  exponent convention gives $\Omega_{10} \approx 122.991869\,\Omega_0$,
+  about $76.006211$ times the subscript result.
 The two conventions' parameters are collected in
 [@tbl:part_II_crystalline-field_crystal].
 
@@ -244,15 +243,11 @@ line. The same ladder computed by hand is verified in the lab
 ([@sec:lab_part_II_crystalline-field]) against
 `textbook.models.octave_term(10.0, 3, "exponent")`, which returns $42.360680$.
 
-Now switch conventions. At $n = 10$ the exponent ladder gives
-$v_{10} = 17.944272 \times 10 = 179.44272$, while the subscript ladder gives
-$v_{10} = \varphi_{\mathrm{fib}}(10)\,v_0 = 1.618182 \times 10 = 16.18182$ —
-a factor of $\approx 11.09$ apart (note $11.090170 = \Phi^5$: the exponent
-ladder at $n=10$ is roughly the subscript ladder squared times a Fibonacci-ratio
-correction, since $\varphi_{\mathrm{fib}}(n) \to \Phi$). The corpus prints
-"Ωn = Φn·Ω0" without resolving this, so any numeric claim about "the" octave
-must name its convention first; the backbone function makes the choice explicit
-by requiring the flag.
+Now compare both conventions at $n = 10$. With $v_0 = 10$, the exponent
+ladder gives $v_{10} = \Phi^{10}\,v_0 \approx 1229.91869$. The subscript ladder
+gives $v_{10} = (89/55)\,v_0 \approx 16.18182$. Their ratio is the ratio of the
+scale factors, $\Phi^{10}/(89/55) \approx 76.006211$. Name the convention when
+reporting an octave value.
 
 Finally, book one access against the Landauer rail: at $T = 300\,\mathrm{K}$
 each erasure-grade access costs $\approx 2.87\times 10^{-21}\,\mathrm{J}$
