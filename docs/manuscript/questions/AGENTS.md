@@ -1,40 +1,34 @@
-# AGENTS — Question Banks
+# Editing question banks
 
-Machine-readable contract for the `questions/` directory. See
-[`README.md`](README.md) for prose.
+Follow the manuscript editing contract and use the question-bank index to find
+the guide for each part. [Manuscript editing contract](../AGENTS.md) · [Question-bank index](README.md)
 
-## Invariants
+## Structure
 
-- One bank per chapter. Path: `questions/<part>/q_<stem>.md` where `<part>` is one
-  of `part_0`, `part_I`, `part_II`, `part_III` and `<stem>` matches a chapter
-  stem in [`../config.yaml`](../../../docs/manuscript/config.yaml).
-- H1 label MUST be `{#sec:q_<part>_<stem>}` and MUST be unique across the book.
-- The bank MUST backlink its chapter with `[@sec:<part>_<stem>]` in the opening
-  line.
-- Required graded sections in order: **Recall**, **Application**, **Synthesis**.
-- Questions are numbered continuously across the three sections; each carries a
-  `*(Answer: ...)*` parenthetical.
-- At least one `<!-- STUB -->` remains until the bank is fully authored.
+- Keep one bank per configured chapter at `questions/<part>/q_<stem>.md`.
+  Match `<part>` and `<stem>` to the chapter in the [book configuration](../config.yaml).
+- Keep the unique `{#sec:q_<part>_<stem>}` label on the H1 and the chapter
+  backlink `[@sec:<part>_<stem>]` in the opening paragraph.
+- Keep the required Recall, Application, and Synthesis sections in order.
+  Number questions continuously across them and give each an italicized
+  parenthetical answer.
+- Use the manuscript's registered citation keys and `#gl:<anchor>` links.
+  Keep the finished bank free of stub markers.
 
-## Do
+## Changes
 
-- Add bank entries under `appendices.questions` in `config.yaml`, then run
-  `scripts/scaffold_chapter.py` to create missing files.
-- Escalate cognitive demand: recall (fact) → application (use a model) →
-  synthesis (connect across sections/chapters).
-- Use `[@...]` crossrefs and `[**term**](../glossary.md#gl:<anchor>)` glossary
-  links where helpful.
+For an existing bank, keep the configured filename and check calculations
+with the tested model used in the linked chapter or lab. For a new chapter
+bank, add its entry under `appendices.questions`, then run the scaffold
+command from the repository root. Follow the [authoring guide](../../authoring_guide.md).
 
-## Do NOT
+Keep the per-part `README.md` and `AGENTS.md` as repository guides with paths
+outside the `appendices.questions` list. The configured banks supply the
+question appendix in the rendered book.
 
-- Hand-number banks or chapters.
-- Create a bank file outside the `config.yaml` listing.
-- Edit `config.yaml`, `references.bib`, `glossary.md`, or any `.py` engine file
-  to satisfy a bank — those are frozen for this template.
-
-## Gates
+## Checks
 
 ```bash
-uv run python scripts/audit_textbook_quality.py
+uv run python scripts/audit_textbook_quality.py --require-complete
 uv run --extra dev python -m pytest tests/test_manuscript_integrity.py
 ```
