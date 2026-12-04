@@ -58,6 +58,20 @@ fabricate or cite identifiers that do not exist; the README's publication
 status is honest by construction because it is derived from these empty
 fields.
 
+## Publish a current reader
+
+Build the current edition from its signed source commit with the
+[pinned build guide](rendering.md). Place the PDF in a versioned reader
+directory under `rendered/`, using the declared book version. Include
+the SHA-256 checksum and record the exact textbook and Template commits,
+the build epoch, and the verification results alongside the PDF.
+Link the versioned PDF from the root [README](../README.md).
+
+The [retained build](../rendered/README.md) preserves the earlier edition
+under `rendered/build-snapshot/`. Keep the retained files and their links
+available when publishing a current reader. The Zenodo deposit and its
+identifiers are tracked separately.
+
 ## What a first deposit would do
 
 1. **GitHub.** Push this repository to `docxology/OmniLatticeTextbook` (the

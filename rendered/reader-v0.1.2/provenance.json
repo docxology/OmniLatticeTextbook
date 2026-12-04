@@ -1,0 +1,26 @@
+{
+  "title": "The Infinite Octaves Omni-Lattice Textbook",
+  "version": "0.1.2",
+  "license": "CC-BY-4.0",
+  "source_commit": "5bcd879156a765df2b111f54da9212e75fd50a29",
+  "source_tree": "6d419348105c831bf34cfe4ed5719fc0176a1535",
+  "renderer_commit": "87704feae0a4490ef7dad9c931d268e8c30273c2",
+  "renderer_tree": "5ac85ca76ea9855f0d88c065c0a2e604575de8bd",
+  "source_date_epoch": 1796348469,
+  "archived_pdf_sha256": "510fa1f399ea7209ce6c015a1b21454266e26ce964f211716ab042fd889ab739",
+  "inline_mermaid_figures": 36,
+  "artifact": {
+    "filename": "OmniLatticeTextbook_combined.pdf",
+    "sha256": "31e5ebdc2d1fea98e6e13a6a3911916950595883a42c8ec691f2bd1e30a94a4e",
+    "size": 8665206,
+    "pages": 435
+  },
+  "validated_checks": 9,
+  "physical_page_mapping": {
+    "143": 141,
+    "275": 270,
+    "297": 292,
+    "299": 294,
+    "393": 388
+  }
+}
