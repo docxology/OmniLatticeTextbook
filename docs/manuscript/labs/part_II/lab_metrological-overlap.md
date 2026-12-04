@@ -39,7 +39,8 @@ backbone — agree.
    ```bash
    npm run research:synthobs-grand-unified-metrological-overlap
    # or, directly:
-   python3 research/synthobs-grand-unified-metrological-overlap/reference/egs_metrological_overlap_solver.py
+   python3 research/synthobs-grand-unified-metrological-overlap/reference/\
+   egs_metrological_overlap_solver.py
    ```
 
    Before looking at the output, write down what you expect: the solver files

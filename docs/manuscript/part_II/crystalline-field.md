@@ -68,7 +68,8 @@ paper ships a whitepaper and a reference implementation:
 
   ```bash
   npm run research:synthobs-crystalline-unified-field
-  python3 research/synthobs-crystalline-unified-field/reference/egs_crystalline_unified_field_engine.py
+  python3 research/synthobs-crystalline-unified-field/reference/\
+  egs_crystalline_unified_field_engine.py
   ```
 
 Cross-links run mostly *down* the shelf: the $\Phi$ machinery is shared with the

@@ -35,7 +35,8 @@ retirement and not a Landauer re-derivation; keep that scope in view throughout
 
    ```bash
    npm run research:synthobs-crystalline-unified-field
-   python3 research/synthobs-crystalline-unified-field/reference/egs_crystalline_unified_field_engine.py
+   python3 research/synthobs-crystalline-unified-field/reference/\
+   egs_crystalline_unified_field_engine.py
    ```
 
    Before running, write down what you expect the engine to print for a base
