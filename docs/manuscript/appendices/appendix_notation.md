@@ -23,10 +23,13 @@ architecture](#gl:catalog-architecture) vocabulary
 
 ## Core Omni-Lattice Symbols
 
+The golden-ratio powers $\Phi^n$ for $n = 1..6$ are $1.618034$, $2.618034$,
+$4.236068$, $6.854102$, $11.090170$, and $17.944272$.
+
 | Symbol | Name | Appears in | Units | Notes |
 | --- | --- | --- | --- | --- |
 | $\Phi$ | El Gran Sol's Fractal Constant (golden ratio) | `phi_powers`, `octave_term`, `phi_dual` | dimensionless | $(1+\sqrt{5})/2 \approx 1.6180339887$; architectural key, not a replacement for $\hbar, c, G$ [@mendez2026masterSynthesis] |
-| $\Phi^n$ | golden-ratio powers | `phi_powers` | dimensionless | $1.618034$, $2.618034$, $4.236068$, $6.854102$, $11.090170$, $17.944272$ for $n = 1..6$ |
+| $\Phi^n$ | golden-ratio powers | `phi_powers` | dimensionless | First six values listed above. |
 | $\varphi_{\mathrm{fib}}(n)$ | Fibonacci ratio | `phi_fibonacci` | dimensionless | $F_{n+1}/F_n$; $\varphi_{\mathrm{fib}}(5) = 8/5 = 1.6$, $\varphi_{\mathrm{fib}}(10) = 89/55 \approx 1.618182$ |
 | $\Omega_n$ | octave term at index $n$ | `octave_term` | dimensionless | Printed ambiguously as "Ωn = Φn · Ω0"; exponent reading $\Omega_n = \Phi^n \Omega_0$ vs subscript reading $\Omega_n = \varphi_{\mathrm{fib}}(n)\,\Omega_0$ — both implemented [@mendez2026primeParity] |
 | $\Omega_0$ | base octave term | `octave_term` | dimensionless | value at $n = 0$ |
