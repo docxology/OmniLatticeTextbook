@@ -47,7 +47,8 @@ print(octave_term(1.0, 10, convention="subscript"))   # 1.6181818181818182
 
 # Analysis: ratios of consecutive exponent readings — every one is Phi
 ladder = [octave_term(1.0, n, convention="exponent") for n in range(1, 7)]
-print([b / a for a, b in zip(ladder, ladder[1:])])    # [1.618034, 1.618034, 1.618034, 1.618034, 1.618034]
+print([b / a for a, b in zip(ladder, ladder[1:])])
+# [1.618034, 1.618034, 1.618034, 1.618034, 1.618034]
 print(descriptive_statistics(ladder))
 ```
 
