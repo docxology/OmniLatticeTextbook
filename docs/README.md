@@ -19,6 +19,7 @@ If you are new here, read these in order.
 | --- | --- |
 | [Manuscript and practice map](manuscript/README.md) | Explore the chapter parts and their companion labs. |
 | [Pinned render guide](rendering.md) | Build and validate a fresh edition from a clean checkout. |
+| [Documentation assets](assets/README.md) | Find the README architecture diagram and the book's separate asset guides. |
 | [Publication and provenance](publication.md) | Citation metadata and the retained textbook editions. |
 | [`architecture.md`](architecture.md) | The two-layer + thin-orchestrator design as applied here: `config.yaml` as source of truth, the `src/textbook` engine, visualization + mermaid, render-time hydration, and the data flow into the rendered book. |
 | [`manuscript_guide.md`](manuscript_guide.md) | How the manuscript is laid out (parts → chapters → labs → questions), the per-chapter required-element contract, and how auto-numbering and cross-references work. |
