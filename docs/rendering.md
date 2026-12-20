@@ -19,6 +19,9 @@ profile, place that profile in `.puppeteer.json` at the disposable project
 root or one of its ancestor directories. The pinned Mermaid profile expects
 `NODE_PATH` and `NODE_OPTIONS` to be unset.
 
+Use Node.js 24 on `PATH` for the pinned renderer. Before Stage 03, check that
+`node --version` reports `v24.x.y` and `mmdc --version` reports `12.2.0`.
+
 ## Render from a committed checkout
 
 Run this from the project root. The temporary checkout keeps current
