@@ -1,8 +1,11 @@
 # Visualization Guide
 
-All figures and diagrams are generated **deterministically** from `src/` — never
-edited by hand. Re-running the generators reproduces
-byte-stable artifacts, which keeps renders reproducible and tests honest.
+The figure and diagram generators use fixed inputs and shared styles. The
+[plot tests](../tests/test_visualization.py) and [gallery tests](../tests/test_gallery.py)
+compare bytes across repeated writes for selected PNGs within one environment.
+Use the [pinned rendering environment](rendering.md) for release builds.
+Byte identity across toolchain versions or separate reader builds requires
+an artifact comparison.
 
 ## Figures: `src/visualization`
 
@@ -15,23 +18,22 @@ kinds of matplotlib figure:
    - `plot_saturating_response`
    - `plot_exponential_decay`
    - `plot_linear_fit`
-2. **Canonical chapter figures** — `generate_chapter_figures()` emits one
-   uniquely named figure per chapter: all **30** chapters of this book have
-   source-bound, deterministic figures under their
-   `<part_id>_<stem>.png` filenames (see `output/figures/`).
+2. **Chapter figures** — `generate_chapter_figures()` uses the
+   `<part_id>_<stem>.png` naming contract. The manuscript integrity test
+   checks that matched chapter PNG references resolve under `output/figures/`
+   and have filenames the generators can produce.
 
 `generate_all_figures(output_dir, config=None)` produces all of them. The shared
 helpers [`src/visualization/_scaffold.py`](../src/visualization/_scaffold.py)
-(`new_figure`, `save_figure`) keep styling and the save path consistent and
-deterministic.
+(`new_figure`, `save_figure`) keep styling and the save path consistent.
+See the [figure registry and gallery APIs](api/README.md#figure-registry-and-gallery)
+for reader metadata and gallery output contracts.
 
 The committed cover image
 [`manuscript/assets/cover/omnilattice_cover.png`](manuscript/assets/cover/omnilattice_cover.png)
-is itself a deterministic, tested artifact: a lattice of ninety-nine octave
-bands keyed by the golden-ratio constant, with nine digit drawers and the
-zero-octave node at the origin. Regenerate it by calling `cover_art(output_dir)`
-from [`src/visualization/plots.py`](../src/visualization/plots.py)
-(byte-stable nested modular blocks), then copy the result over the tracked asset.
+has its own repeat-write test. Regenerate it with `cover_art(output_dir)` from
+[`src/visualization/plots.py`](../src/visualization/plots.py), then copy the
+result over the tracked asset.
 
 ### The filename contract
 
@@ -101,8 +103,8 @@ tree. Keep it separate from the canonical editing tree and retained snapshot.
 
 ## Adding a real figure for a chapter
 
-All 30 chapter figures are already real and source-bound. When you add a
-chapter (see the [authoring guide](authoring_guide.md)):
+When you add a chapter, use the [authoring guide](authoring_guide.md) and
+the figure steps below.
 
 1. **Put the math in `src/`.** Add the computation to
    [`src/textbook/models.py`](../src/textbook/models.py) (or a new tested module)
@@ -116,8 +118,7 @@ chapter (see the [authoring guide](authoring_guide.md)):
 4. **Update the chapter** so the figure caption and the `<!-- alt: ... -->`
    comment describe the real figure (the image path is already correct).
 5. **Run the visualization tests** (see the [testing guide](testing_guide.md)):
-   `uv run --extra dev python -m pytest tests/test_visualization.py`.
+   `uv run --locked --extra dev python -m pytest tests/test_visualization.py`.
 
-Keep figures deterministic: fixed seeds, fixed sizes via `new_figure`, no
-timestamps or randomised colours. The same input must always produce the same
-PNG.
+Use fixed seeds, sizes, and colours, and keep timestamps out of the figure.
+Check repeated output with the same inputs and plotting environment.
