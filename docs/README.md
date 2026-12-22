@@ -18,6 +18,7 @@ If you are new here, read these in order.
 | Guide | Read it to learn |
 | --- | --- |
 | [Manuscript and practice map](manuscript/README.md) | Explore the chapter parts and their companion labs. |
+| [Manuscript API](api/README.md) | Read the configuration, chapter order, and audit result from Python or the CLI. |
 | [Pinned render guide](rendering.md) | Build and validate a fresh edition from a clean checkout. |
 | [Documentation assets](assets/README.md) | Find the README architecture diagram and the book's separate asset guides. |
 | [Publication and provenance](publication.md) | Citation metadata and the retained textbook editions. |
