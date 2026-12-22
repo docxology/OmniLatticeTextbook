@@ -5,15 +5,17 @@ The local release checks also measure code coverage and audit the filled manuscr
 
 ## Running the suite
 
-Run the native checks from the project directory. The
-[`.python-version`](../.python-version) file selects Python 3.15, and
-the `dev` extra supplies pytest and pytest-cov. Use `--locked` for
-local release verification. The separate [rendering environment](rendering.md)
-uses the pinned Template checkout and Python 3.14.10.
+Run native checks from the textbook project directory. The package declares
+Python `>=3.11` in [`pyproject.toml`](../pyproject.toml).
+The development default in [`.python-version`](../.python-version)
+is 3.15.
 
-The hosted [CI workflow](../.github/workflows/ci.yml) runs
-`uv run --no-progress --extra dev pytest -q`. The coverage and
-filled-manuscript commands below are local release gates.
+| Workflow | Python and dependencies | Command or procedure |
+| --- | --- | --- |
+| Local authoring and release verification | Textbook checkout, Python 3.15 by default, project lock and `dev` extra for pytest and pytest-cov | Use the locked native commands below and the complete-manuscript audit. |
+| Hosted [CI workflow](../.github/workflows/ci.yml) | Textbook checkout, implicit uv interpreter selection and the `dev` extra | `uv run --no-progress --extra dev pytest -q`. Coverage and the complete-manuscript audit are local release steps. |
+| Recompute figures for a retained build | Separate textbook environment on CPython 3.14.10 with the project lock and `visuals` extra | Follow the [figure recomputation procedure](rendering.md#recompute-figures-and-check-the-model-examples) for the package version checks. |
+| Build and validate a reader | Pinned Template checkout and its locked CPython 3.14.10 environment | Follow the [rendering guide](rendering.md) to stage assets and run stages 03 and 04. |
 
 ```bash
 # Full suite
@@ -31,6 +33,12 @@ uv run --locked --extra dev python -m pytest tests/ --cov=src --cov-report=term-
 
 `pythonpath = ["src"]`, `testpaths`, and the default options live in
 [`pyproject.toml`](../pyproject.toml).
+
+In a standalone checkout, pytest skips the shared config schema test if
+the Template validator is unavailable. The gallery EPUB and placeholder
+image diagnostic tests also skip if their Template imports are unavailable.
+Use a Template-enabled checkout with those imports for those assertions.
+The pinned reader stages validate the built edition separately.
 
 ## What is tested
 
@@ -72,17 +80,18 @@ turns the authoring contract into executable assertions against the live
 manuscript:
 
 - `test_config_is_valid` — `config.yaml` passes `validate_config`.
-- `test_all_chapters_exist_and_validate` — every declared chapter file exists and
-  satisfies `validate_chapter` (all required headings + tokens present).
-- `test_every_chapter_has_lab_and_questions` — each chapter has its matching
+- `test_all_chapters_exist_and_validate` — every enabled chapter file exists and
+  satisfies `validate_chapter`, including the required headings and tokens.
+- `test_every_chapter_has_lab_and_questions` — each enabled chapter has its matching
   `lab_<stem>.md` and `q_<stem>.md`.
 - `test_references_define_every_contract_key` — `references.bib` defines every key
   in `CITATION_KEYS` (the 31 `mendez2026*` corpus keys).
 - `test_glossary_defines_every_contract_anchor` — `glossary.md` defines every
   anchor in `GLOSSARY_ANCHORS` (44 anchors).
-- `test_chapters_only_cite_defined_keys` — no chapter cites an undefined `[@key]`.
-- `test_chapters_only_link_defined_glossary_anchors` — no chapter links an
-  undefined `#gl:` anchor.
+- `test_chapters_only_cite_defined_keys` — checks the keys captured by
+  `@([A-Za-z][\w]+\d{4}\w+)` in enabled chapters against the bibliography.
+- `test_chapters_only_link_defined_glossary_anchors` — checks inline
+  `(#gl:anchor)` targets in enabled chapters against `GLOSSARY_ANCHORS`.
 - Figure-path checks exercise the configured paths. Use the
   [rendering guide](rendering.md) to stage and validate the retained figures
   for a reader build.

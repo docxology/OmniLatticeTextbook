@@ -94,12 +94,13 @@ identifiers are tracked separately.
 
 ## Validation commands
 
-From this project root:
+Run these local release checks from the textbook project root. The
+[testing guide](testing_guide.md#running-the-suite) maps the interpreter and
+lock requirements for each workflow.
 
 ```bash
-uv run --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90
-uv run python scripts/scaffold_chapter.py
-uv run python scripts/audit_textbook_quality.py --require-complete
+uv run --locked --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90
+uv run --locked python scripts/audit_textbook_quality.py --require-complete
 ```
 
 Use the [pinned build guide](rendering.md) to regenerate release figures with
@@ -108,9 +109,9 @@ book in an isolated Template checkout.
 
 ## Standalone vs. monorepo boundary
 
-The project-local scaffold, tests, figures, diagrams, and audits do **not**
-require the monorepo's `infrastructure/` layer — everything above runs
-standalone. The monorepo adds the render pipeline (PDF/HTML/EPUB/DOCX via
-pandoc + pandoc-crossref, hydration of the injected manuscript, inline-Mermaid
-rendering through `mmdc` + Chrome), the evidence-registry compiler
+The scaffold, native coverage run, complete-manuscript audit, and local
+generators can run in a standalone checkout. See the [testing guide](testing_guide.md#running-the-suite)
+for the three pytest assertions that depend on Template imports.
+The monorepo provides the PDF, HTML, EPUB, and DOCX render pipeline,
+manuscript hydration, inline Mermaid rendering, the evidence-registry compiler
 (`output/reports/evidence_registry.json`), and cross-project validation.
