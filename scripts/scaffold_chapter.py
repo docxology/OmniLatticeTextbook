@@ -54,8 +54,11 @@ def main() -> int:
             print(f"[scaffold_chapter] invalid config: {problem}")
         return 1
 
+    project_root = PROJECT_DIR.resolve()
+
     def display(path):
-        return path.relative_to(PROJECT_DIR) if is_confined_to(path, PROJECT_DIR) else path
+        resolved = path.resolve()
+        return resolved.relative_to(project_root) if is_confined_to(resolved, project_root) else path
 
     written = 0
     skipped = 0

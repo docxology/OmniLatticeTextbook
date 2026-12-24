@@ -1791,17 +1791,3 @@ claims:
   source_tier: project_source
   freshness: active
   artifact_path: docs/manuscript/part_II/crystalline-field.md
-- claim_id: num-evidence-442-part-ii-crystalline-field-md
-  kind: number
-  value: '2.618034'
-  source: docs/manuscript/part_II/crystalline-field.md displayed value
-  source_tier: project_source
-  freshness: active
-  artifact_path: docs/manuscript/part_II/crystalline-field.md
-- claim_id: num-evidence-443-part-ii-crystalline-field-md
-  kind: number
-  value: '4.236068'
-  source: docs/manuscript/part_II/crystalline-field.md displayed value
-  source_tier: project_source
-  freshness: active
-  artifact_path: docs/manuscript/part_II/crystalline-field.md

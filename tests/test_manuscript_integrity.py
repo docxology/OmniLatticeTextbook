@@ -73,6 +73,45 @@ def test_every_chapter_has_lab_and_questions():
         assert question.exists(), f"missing question bank: {question}"
 
 
+def test_all_labs_and_question_banks_validate():
+    for chapter in CHAPTERS:
+        lab = MANUSCRIPT / "labs" / chapter.part_id / f"lab_{chapter.stem}.md"
+        question = MANUSCRIPT / "questions" / chapter.part_id / f"q_{chapter.stem}.md"
+        assert content.validate_lab(lab.read_text(encoding="utf-8"), chapter.part_id, chapter.stem) == [], (
+            f"{lab.name} failed validation"
+        )
+        assert (
+            content.validate_question_bank(
+                question.read_text(encoding="utf-8"), chapter.part_id, chapter.stem
+            )
+            == []
+        ), f"{question.name} failed validation"
+
+
+_DOCUMENTATION_FILES = frozenset({"AGENTS.md", "README.md", "SYNTAX.md"})
+
+
+def _manuscript_content_documents() -> dict[str, str]:
+    documents: dict[str, str] = {}
+    for path in sorted(MANUSCRIPT.rglob("*.md")):
+        relative = path.relative_to(MANUSCRIPT)
+        if path.name in _DOCUMENTATION_FILES or "assets" in relative.parts:
+            continue
+        documents[str(relative)] = path.read_text(encoding="utf-8")
+    return documents
+
+
+def test_all_cross_references_resolve_to_definitions():
+    assert content.collect_cross_reference_problems(_manuscript_content_documents()) == []
+
+
+def test_dangling_cross_reference_is_detected():
+    documents = _manuscript_content_documents()
+    documents["doctored.md"] = "See [@fig:does-not-exist].\n"
+    problems = content.collect_cross_reference_problems(documents)
+    assert "doctored.md: unresolved cross-reference [@fig:does-not-exist]" in problems
+
+
 def test_references_define_every_contract_key():
     bib = (MANUSCRIPT / "references.bib").read_text(encoding="utf-8")
     defined = set(re.findall(r"@\w+\{([^,]+),", bib))

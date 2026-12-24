@@ -115,6 +115,22 @@ REQUIRED_SECTION_HEADINGS: tuple[str, ...] = (
     "Practice",
 )
 
+# H2 headings every lab and question bank must carry.
+REQUIRED_LAB_SECTION_HEADINGS: tuple[str, ...] = (
+    "Objectives",
+    "Background",
+    "Procedure",
+    "Analysis",
+    "Computational Workflow",
+    "Reflection",
+)
+
+REQUIRED_QUESTION_BANK_SECTION_HEADINGS: tuple[str, ...] = (
+    "Recall",
+    "Application",
+    "Synthesis",
+)
+
 # Literal tokens every chapter must contain (pandoc-crossref + pedagogy markers).
 REQUIRED_TOKENS: tuple[str, ...] = (
     "{#sec:",  # section label on the H1
@@ -132,6 +148,8 @@ STUB_MARKERS: tuple[str, ...] = ("<!-- STUB", "TODO:", "TKTK")
 __all__ = [
     "CITATION_KEYS",
     "GLOSSARY_ANCHORS",
+    "REQUIRED_LAB_SECTION_HEADINGS",
+    "REQUIRED_QUESTION_BANK_SECTION_HEADINGS",
     "REQUIRED_SECTION_HEADINGS",
     "REQUIRED_TOKENS",
     "STUB_MARKERS",

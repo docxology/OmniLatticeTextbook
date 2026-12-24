@@ -21,11 +21,17 @@ from textbook.config import ChapterRef, UnitIntroRef
 from textbook.constants import (
     CITATION_KEYS,
     GLOSSARY_ANCHORS,
+    REQUIRED_LAB_SECTION_HEADINGS,
+    REQUIRED_QUESTION_BANK_SECTION_HEADINGS,
     REQUIRED_SECTION_HEADINGS,
     REQUIRED_TOKENS,
     STUB_MARKERS,
 )
 from textbook.toc import lab_label, lab_title, question_bank_title, question_label, section_label, unit_intro_label
+
+_CROSS_REF_DEFINITION = re.compile(r"\{#(fig|tbl|eq|sec):([^}\s]+)")
+_CROSS_REF_USE = re.compile(r"\[@(fig|tbl|eq|sec):([^\]\s;]+)")
+_FENCE_MARKER = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
 def _rotate(items: tuple[str, ...], seed: str, count: int) -> list[str]:
@@ -239,6 +245,80 @@ This part covers **{intro.part_title.lower()}**. It contains the following chapt
 """
 
 
+def _validate_labelled_h1(text: str, expected_label: str) -> list[str]:
+    """Require an H1 whose heading carries ``{#<expected_label>}``."""
+    heading = re.search(r"^#\s+(.+)$", text, flags=re.MULTILINE)
+    if heading is None:
+        return ["missing H1 title"]
+    if f"{{#{expected_label}}}" not in heading.group(1):
+        return [f"missing required H1 label: {{#{expected_label}}}"]
+    return []
+
+
+def _validate_required_sections(text: str, headings: tuple[str, ...]) -> list[str]:
+    issues: list[str] = []
+    for heading in headings:
+        if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, flags=re.MULTILINE):
+            issues.append(f"missing required section: '## {heading}'")
+    return issues
+
+
+def validate_lab(text: str, part_id: str, stem: str) -> list[str]:
+    """Return structural problems with a lab markdown file (empty == valid)."""
+    issues = _validate_labelled_h1(text, f"sec:lab_{part_id}_{stem}")
+    issues.extend(_validate_required_sections(text, REQUIRED_LAB_SECTION_HEADINGS))
+    return issues
+
+
+def validate_question_bank(text: str, part_id: str, stem: str) -> list[str]:
+    """Return structural problems with a question-bank markdown file (empty == valid)."""
+    issues = _validate_labelled_h1(text, f"sec:q_{part_id}_{stem}")
+    issues.extend(_validate_required_sections(text, REQUIRED_QUESTION_BANK_SECTION_HEADINGS))
+    return issues
+
+
+def strip_fenced_code_blocks(text: str) -> str:
+    """Blank out fenced code blocks while preserving line structure."""
+    lines: list[str] = []
+    fence = ""
+    for line in text.splitlines():
+        marker = _FENCE_MARKER.match(line)
+        if fence:
+            lines.append("")
+            if marker and marker.group(1).startswith(fence) and not marker.group(2).strip():
+                fence = ""
+            continue
+        if marker:
+            lines.append("")
+            fence = marker.group(1)
+            continue
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def collect_cross_reference_problems(documents: dict[str, str]) -> list[str]:
+    """Return every ``[@kind:label]`` reference missing a ``{#kind:label}`` definition.
+
+    Fenced code blocks and short-form documentation placeholders (``..``,
+    ``...``, or angle-bracket templates) are ignored. ``documents`` maps a
+    display name to the document text.
+    """
+    definitions: set[str] = set()
+    references: list[tuple[str, str]] = []
+    for name, text in documents.items():
+        stripped = strip_fenced_code_blocks(text)
+        definitions.update(f"{kind}:{label}" for kind, label in _CROSS_REF_DEFINITION.findall(stripped))
+        for kind, label in _CROSS_REF_USE.findall(stripped):
+            if label in {"..", "..."} or "..." in label or "<" in label:
+                continue
+            references.append((name, f"{kind}:{label}"))
+    return [
+        f"{name}: unresolved cross-reference [@{reference}]"
+        for name, reference in references
+        if reference not in definitions
+    ]
+
+
 def validate_unit_intro(text: str) -> list[str]:
     """Return structural problems with a unit intro markdown file."""
     issues: list[str] = []
@@ -297,12 +377,16 @@ def count_words(text: str) -> int:
 
 
 __all__ = [
+    "collect_cross_reference_problems",
     "count_stub_markers",
     "count_words",
     "scaffold_chapter",
     "scaffold_lab",
     "scaffold_question_bank",
     "scaffold_unit_intro",
+    "strip_fenced_code_blocks",
     "validate_chapter",
+    "validate_lab",
+    "validate_question_bank",
     "validate_unit_intro",
 ]

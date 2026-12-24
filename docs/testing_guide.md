@@ -13,7 +13,7 @@ is 3.15.
 | Workflow | Python and dependencies | Command or procedure |
 | --- | --- | --- |
 | Local authoring and release verification | Textbook checkout, Python 3.15 by default, project lock and `dev` extra for pytest and pytest-cov | Use the locked native commands below and the complete-manuscript audit. |
-| Hosted [CI workflow](../.github/workflows/ci.yml) | Textbook checkout, implicit uv interpreter selection and the `dev` extra | `uv run --no-progress --extra dev pytest -q`. Coverage and the complete-manuscript audit are local release steps. |
+| Hosted [CI workflow](../.github/workflows/ci.yml) | Textbook checkout, implicit uv interpreter selection and the `dev` extra | `uv run --no-progress --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90`. The complete-manuscript audit remains a local release step. |
 | Recompute figures for a retained build | Separate textbook environment on CPython 3.14.10 with the project lock and `visuals` extra | Follow the [figure recomputation procedure](rendering.md#recompute-figures-and-check-the-model-examples) for the package version checks. |
 | Build and validate a reader | Pinned Template checkout and its locked CPython 3.14.10 environment | Follow the [rendering guide](rendering.md) to stage assets and run stages 03 and 04. |
 

@@ -16,6 +16,23 @@ command, and a negative control before it is scoped.
 - Keep the evidence-registry chunking convention (`data/*_evidence_*.yaml`,
   ≤ 256 items per list) so every bulk fact/claim stays machine-verifiable.
 
+## Dependency refreshes
+
+Python dependencies are declared in `pyproject.toml` and locked in `uv.lock`.
+[`.github/dependabot.yml`](../.github/dependabot.yml) enables weekly
+Dependabot updates for both `github-actions` and `uv` (Python). To refresh
+dependencies manually:
+
+```bash
+uv lock --upgrade
+uv sync --extra dev
+uv run --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90
+```
+
+Open a pull request with the `pyproject.toml` and `uv.lock` diff. If Dependabot
+`uv` support is unavailable in the repository account, use this manual workflow
+and record the run in the PR description.
+
 ## Upcoming
 
 | ID | Status | Size | Dependency | Next action / unblock condition | Proving artifact | Acceptance command | Negative control |

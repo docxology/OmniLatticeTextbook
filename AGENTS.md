@@ -70,9 +70,12 @@ editing anything. For the human-facing overview and quick-start commands, see
    traversal at **256 items per list**
    (`infrastructure/validation/evidence_registry_collectors.py:
    _MAX_EVIDENCE_JSON_LIST_ITEMS = 256`), the long evidence lists are
-   **chunked** into sibling files — `numeric_facts_evidence_b.yaml` (250
-   facts) + `numeric_facts_evidence_c.yaml` (241 facts) and
-   `claim_ledger_evidence_b.yaml` (157 claims) — each safely under the cap.
+   **chunked** into sibling files — `numeric_facts.yaml` (10 facts) +
+   `numeric_facts_evidence_b.yaml` (250 facts) +
+   `numeric_facts_evidence_c.yaml` (241 facts), and `claim_ledger.yaml`
+   (256 claims) + `claim_ledger_evidence_b.yaml` (160 claims) +
+   `claim_ledger_evidence_c.yaml` (2 claims) +
+   `claim_ledger_evidence_d.yaml` (16 claims) — each safely under the cap.
    When adding bulk facts/claims, keep every list ≤ 256 items and spill the
    remainder into the next `_evidence_*` chunk file with the same
    `schema_version`/top-level key. The monorepo pipeline compiles these into

@@ -360,8 +360,8 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-664-questions-part-ii-q-crystalline-field-md
   source: docs/manuscript/questions/part_II/q_crystalline-field.md
-  needle: factor is $\approx 11.09$. The tested function
-  value: 11.09
+  needle: result is about $76.006211$ times the subscript result.
+  value: 76.006211
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-665-questions-part-ii-q-crystalline-field-md
@@ -1093,19 +1093,13 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-819-part-i-fractal-constant-md
   source: docs/manuscript/part_I/fractal-constant.md
-  needle: '![El Gran Sol''s Fractal constant at work: the powers $\Phi^n$ grow geometrically and read
-    as a straight line on a logarithmic axis, while the Fibonacci ratios $\varphi_{\text{fib}}(n)$ are
-    overlaid on the same panel and converge on $\Phi \approx 1.618$. Produced deterministically from `textbook.models.phi_powers`
-    and `textbook.models.phi_fibonacci`.](../../output/figures/part_I_fractal-constant.png){#fig:part_I_fractal-constant
-    width=90%}'
+  needle: 'close in on $\Phi \approx 1.618$ from below.'
   value: 1.618
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-820-part-i-fractal-constant-md
   source: docs/manuscript/part_I/fractal-constant.md
-  needle: '<!-- alt: A log-scale plot showing Phi raised to successive powers n = 1 through 6 rising along
-    a straight line from about 1.618 to about 17.944, with Fibonacci-ratio markers at 1.6 and about 1.618182
-    converging on a horizontal reference line at Phi ≈ 1.618. -->'
+  needle: Fibonacci-ratio markers at 1.6 and about 1.618182
   value: 1.6
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
