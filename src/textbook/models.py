@@ -118,6 +118,10 @@ def linear_fit(x: ArrayLike, y: ArrayLike) -> LinearFit:
         raise ValueError("x and y must have the same shape")
     if x_arr.size < 2:
         raise ValueError("need at least two points")
+    if not np.all(np.isfinite(x_arr)) or not np.all(np.isfinite(y_arr)):
+        raise ValueError("x and y must contain only finite values")
+    if np.unique(x_arr).size < 2:
+        raise ValueError("x must contain at least two distinct values")
     slope, intercept = np.polyfit(x_arr, y_arr, 1)
     predicted = slope * x_arr + intercept
     ss_res = float(np.sum((y_arr - predicted) ** 2))

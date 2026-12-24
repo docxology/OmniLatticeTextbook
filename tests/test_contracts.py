@@ -8,6 +8,8 @@ controls exercise the parser paths rather than bypassing them).
 from __future__ import annotations
 
 import hashlib
+import json
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -313,3 +315,20 @@ def test_diagram_inventory_flags_missing_generated_output(tmp_path):
     issues = validate_diagram_inventory(specs, tmp_path)
     assert "missing generated diagram: absent" in issues
     assert "missing generated diagram: produced" not in issues
+
+
+def test_software_license_metadata_matches_dual_license_policy():
+    pyproject = tomllib.loads((PROJECT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert pyproject["project"]["license"]["text"] == "Apache-2.0"
+
+    citation = yaml.safe_load((PROJECT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert citation["license"] == "Apache-2.0"
+
+    codemeta = json.loads((PROJECT / "codemeta.json").read_text(encoding="utf-8"))
+    assert codemeta["license"] == "https://spdx.org/licenses/Apache-2.0"
+
+    zenodo = json.loads((PROJECT / ".zenodo.json").read_text(encoding="utf-8"))
+    assert zenodo["license"] == "Apache-2.0"
+
+    assert "Apache License" in (PROJECT / "LICENSE").read_text(encoding="utf-8")
+    assert (PROJECT / "LICENSE-CONTENT.md").is_file()

@@ -97,6 +97,31 @@ def test_run_manuscript_audit_flags_missing_reference_appendix(tmp_path):
     assert any("missing configured reference file" in p for p in report.problems)
 
 
+def test_run_manuscript_audit_fails_closed_on_invalid_appendix_path(tmp_path):
+    config = {
+        "book": {"title": "t"},
+        "units": [
+            {
+                "id": "part_I",
+                "title": "P",
+                "directory": "part_I",
+                "chapters": [{"file": "a.md", "title": "A"}],
+            }
+        ],
+        "appendices": {
+            "reference": [{"file": "../../outside.md"}],
+            "labs": [{"unit": "../outside", "files": ["../escape.md"]}],
+            "questions": [{"unit": "part_I", "files": ["../../escape.md"]}],
+        },
+    }
+
+    report = run_manuscript_audit(tmp_path, config)
+
+    assert report.rows == ()
+    assert report.total_words == 0
+    assert any("path traversal" in problem for problem in report.problems)
+
+
 def test_run_manuscript_audit_reports_missing_companion_stubs_when_complete(tmp_path):
     """With require_complete, an incomplete lab/question is reported."""
     manuscript = tmp_path / "docs" / "manuscript"

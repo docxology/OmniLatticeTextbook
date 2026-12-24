@@ -279,3 +279,10 @@ def test_labelled_pipe_tables_have_supported_captions():
             issues.append(f"{path.relative_to(MANUSCRIPT)}:{row}")
 
     assert not issues, "Use Table: for these labelled pipe-table captions:\n" + "\n".join(issues)
+
+
+def test_cmos_lab_has_no_author_facing_todos():
+    lab = MANUSCRIPT / "labs" / "part_III" / "lab_cmos-protonic.md"
+    text = lab.read_text(encoding="utf-8")
+    assert "TODO" not in text
+    assert "FIXME" not in text

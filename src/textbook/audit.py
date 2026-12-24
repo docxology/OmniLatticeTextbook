@@ -178,7 +178,15 @@ def run_manuscript_audit(
     to exist.
     """
     manuscript_dir = project_dir / "docs" / "manuscript"
-    problems: list[str] = list(validate_config(config))
+    config_issues = validate_config(config)
+    if config_issues:
+        return AuditReport(
+            problems=tuple(config_issues),
+            rows=(),
+            total_words=0,
+            total_stubs=0,
+        )
+    problems: list[str] = []
     rows: list[str] = []
     total_words = 0
     total_stubs = 0

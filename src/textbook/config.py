@@ -250,7 +250,77 @@ def validate_config(config: dict[str, Any]) -> list[str]:
                 seen_paths.add(key)
             if not chapter.get("title"):
                 issues.append(f"chapter {pid}/{file} missing title")
+
+    issues.extend(_validate_appendices(config))
     return issues
+
+
+def _validate_appendices(config: dict[str, Any]) -> list[str]:
+    """Validate every path declared under the ``appendices`` block."""
+    appendices = config.get("appendices")
+    if appendices is None:
+        return []
+    if not isinstance(appendices, dict):
+        return ["appendices must be a mapping"]
+
+    issues: list[str] = []
+    seen_paths: set[tuple[str, str]] = set()
+
+    reference = appendices.get("reference", [])
+    if reference is not None and not isinstance(reference, list):
+        issues.append("appendices.reference must be a list")
+    elif isinstance(reference, list):
+        for index, entry in enumerate(reference):
+            if not isinstance(entry, dict) or not isinstance(entry.get("file"), str):
+                issues.append(f"appendices.reference[{index}] must have a file")
+                continue
+            file = entry["file"]
+            issues.extend(_validate_relative_path(file, f"reference appendix {file}", markdown=True))
+            key = ("reference", file)
+            if key in seen_paths:
+                issues.append(f"duplicate reference appendix path: {file}")
+            seen_paths.add(key)
+
+    for category in ("labs", "questions"):
+        groups = appendices.get(category, [])
+        if groups is not None and not isinstance(groups, list):
+            issues.append(f"appendices.{category} must be a list")
+            continue
+        if not isinstance(groups, list):
+            continue
+        for index, group in enumerate(groups):
+            if not isinstance(group, dict):
+                issues.append(f"appendices.{category}[{index}] must be a mapping")
+                continue
+            unit = group.get("unit")
+            issues.extend(
+                _validate_relative_path(unit, f"appendices.{category}[{index}] unit", directory_only=True)
+            )
+            files = group.get("files", [])
+            if not isinstance(files, list):
+                issues.append(f"appendices.{category}[{index}] files must be a list")
+                continue
+            unit_name = unit if isinstance(unit, str) else ""
+            for file_index, entry in enumerate(files):
+                filename = entry.get("file") if isinstance(entry, dict) else entry
+                if not isinstance(filename, str) or not filename:
+                    issues.append(f"appendices.{category}[{index}].files[{file_index}] must have a file")
+                    continue
+                issues.extend(_validate_relative_path(filename, f"{category} {filename}", markdown=True))
+                key = (f"{category}/{unit_name}", filename)
+                if key in seen_paths:
+                    issues.append(f"duplicate {category} path: {unit_name}/{filename}")
+                seen_paths.add(key)
+    return issues
+
+
+def is_confined_to(path: Path, root: Path) -> bool:
+    """Return ``True`` when ``path`` resolves inside ``root``."""
+    try:
+        Path(path).resolve().relative_to(Path(root).resolve())
+    except ValueError:
+        return False
+    return True
 
 
 def _validate_relative_path(
@@ -290,6 +360,7 @@ __all__ = [
     "declared_unit_intro_paths",
     "iter_chapters",
     "iter_unit_intros",
+    "is_confined_to",
     "load_config",
     "unit_blocks",
     "validate_config",
