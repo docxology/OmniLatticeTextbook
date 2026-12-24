@@ -15,6 +15,7 @@ from textbook.config import (
     UnitIntroRef,
     declared_chapter_paths,
     declared_unit_intro_paths,
+    is_confined_to,
     iter_chapters,
     iter_unit_intros,
     load_config,
@@ -265,3 +266,87 @@ def test_validate_config_duplicate_chapter_file():
     }
     issues = validate_config(cfg)
     assert any("duplicate chapter file" in i for i in issues)
+
+
+def _config_with_appendices(appendices):
+    return {
+        "book": {"title": "t"},
+        "units": [
+            {
+                "id": "part_I",
+                "title": "P",
+                "directory": "part_I",
+                "chapters": [{"file": "chapter.md", "title": "Chapter"}],
+            }
+        ],
+        "appendices": appendices,
+    }
+
+
+@pytest.mark.parametrize(
+    "appendices,needle",
+    [
+        ({"reference": [{"file": "../../outside.md"}]}, "path traversal"),
+        ({"reference": [{"file": "/absolute/outside.md"}]}, "must be relative"),
+        ({"reference": [{"file": "nested/appendix.md"}]}, "single filename"),
+        ({"reference": [{"file": "appendix.txt"}]}, "must end with .md"),
+        (
+            {"reference": [{"file": "appendix.md"}, {"file": "appendix.md"}]},
+            "duplicate reference appendix path",
+        ),
+        ({"labs": [{"unit": "../outside", "files": ["lab_x.md"]}]}, "path traversal"),
+        ({"labs": [{"unit": "part_I", "files": ["../../escape.md"]}]}, "path traversal"),
+        ({"labs": [{"unit": "part_I", "files": ["/abs/lab_x.md"]}]}, "must be relative"),
+        ({"labs": [{"unit": "part_I", "files": ["nested/lab_x.md"]}]}, "single filename"),
+        ({"labs": [{"unit": "part_I", "files": ["lab_x.txt"]}]}, "must end with .md"),
+        (
+            {"labs": [{"unit": "part_I", "files": ["lab_x.md", {"file": "lab_x.md"}]}]},
+            "duplicate labs path",
+        ),
+        ({"questions": [{"unit": "../outside", "files": ["q_x.md"]}]}, "path traversal"),
+        ({"questions": [{"unit": "part_I", "files": ["../../escape.md"]}]}, "path traversal"),
+        ({"questions": [{"unit": "part_I", "files": ["/abs/q_x.md"]}]}, "must be relative"),
+        ({"questions": [{"unit": "part_I", "files": ["nested/q_x.md"]}]}, "single filename"),
+        ({"questions": [{"unit": "part_I", "files": ["q_x.txt"]}]}, "must end with .md"),
+        (
+            {"questions": [{"unit": "part_I", "files": ["q_x.md", "q_x.md"]}]},
+            "duplicate questions path",
+        ),
+    ],
+)
+def test_validate_config_rejects_unsafe_appendix_paths(appendices, needle):
+    issues = validate_config(_config_with_appendices(appendices))
+    assert any(needle in issue for issue in issues), issues
+
+
+def test_validate_config_accepts_well_formed_appendices():
+    appendices = {
+        "reference": [{"file": "appendix_a.md"}],
+        "labs": [{"unit": "part_I", "files": [{"file": "lab_chapter.md"}]}],
+        "questions": [{"unit": "part_I", "files": ["q_chapter.md"]}],
+    }
+    assert validate_config(_config_with_appendices(appendices)) == []
+
+
+def test_validate_config_handles_malformed_appendices_without_raising():
+    issues = validate_config(
+        _config_with_appendices(
+            {
+                "reference": ["not a mapping"],
+                "labs": ["not a mapping", {"unit": "part_I", "files": "not a list"}],
+                "questions": [{"unit": "part_I", "files": [123]}],
+            }
+        )
+    )
+    joined = " ".join(issues)
+    assert "must have a file" in joined
+    assert "must be a mapping" in joined
+    assert "files must be a list" in joined
+
+
+def test_is_confined_to_accepts_child_and_rejects_traversal(tmp_path):
+    root = tmp_path / "manuscript"
+    root.mkdir()
+    assert is_confined_to(root / "part_I" / "chapter.md", root) is True
+    assert is_confined_to(tmp_path / "outside.md", root) is False
+    assert is_confined_to(root / ".." / "outside.md", root) is False

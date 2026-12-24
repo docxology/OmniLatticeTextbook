@@ -96,7 +96,10 @@ capacity = {m: math.log2(m) for m in (2, 4, 16)}
 # 3. Filing: shelf map S(d) by device class (from the chapter, not computed)
 shelf = {"binary CMOS gate": 1, "protonic (m = 16)": "2…99"}
 
-# TODO(extension): add a protonic m = 256 row; what is C, and which band?
+# 4. Extension worked answer: a protonic device with m = 256 resolves
+#    C = log2(256) = 8 bits and files on the protonic shelf, bands n = 2…99.
+capacity[256] = math.log2(256)
+assert capacity[256] == 8.0
 ```
 
 ## Deliverable

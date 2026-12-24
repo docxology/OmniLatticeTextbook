@@ -95,6 +95,33 @@ def test_linear_fit_constant_y_gives_r_squared_one():
     assert fit.r_squared == pytest.approx(1.0)
 
 
+@pytest.mark.parametrize(
+    "x,y",
+    [
+        ([1.0, 1.0, 1.0], [1.0, 2.0, 3.0]),
+        ([0.0, 0.0, 0.0, 0.0], [1.0, 2.0, 3.0, 4.0]),
+        (np.ones((2, 3)), np.arange(6.0).reshape(2, 3)),
+    ],
+)
+def test_linear_fit_rejects_constant_x(x, y):
+    with pytest.raises(ValueError, match="distinct"):
+        models.linear_fit(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+
+
+@pytest.mark.parametrize(
+    "x,y",
+    [
+        ([0.0, np.nan, 2.0], [0.0, 1.0, 2.0]),
+        ([0.0, 1.0, 2.0], [0.0, np.inf, 2.0]),
+        ([0.0, np.inf, 2.0], [0.0, 1.0, 2.0]),
+        ([0.0, 1.0, 2.0], [0.0, -np.inf, 2.0]),
+    ],
+)
+def test_linear_fit_rejects_nonfinite_inputs(x, y):
+    with pytest.raises(ValueError, match="finite"):
+        models.linear_fit(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+
+
 @pytest.mark.parametrize("x,y", [([0.0], [1.0]), ([0.0, 1.0], [1.0])])
 def test_linear_fit_validates(x, y):
     with pytest.raises(ValueError):

@@ -44,11 +44,12 @@ Citation sidecars live at the project root and are filled except for
 identifiers that only a deposit can mint:
 
 - [`CITATION.cff`](../CITATION.cff) — CFF 1.2.0 metadata (author, ORCID,
-  license CC-BY-4.0, repository URL, title); `doi:` is **empty**.
+  code license Apache-2.0, repository URL, title); `doi:` is **empty**.
 - [`.zenodo.json`](../.zenodo.json) — Zenodo deposit metadata (creators,
-  description, license, upload type); the `isVersionOf` DOI is **empty**.
-- [`codemeta.json`](../codemeta.json) — CodeMeta 2.0 record; `identifier` is
+  description, code license Apache-2.0, upload type); the `isVersionOf` DOI is
   **empty**.
+- [`codemeta.json`](../codemeta.json) — CodeMeta 2.0 record (code license
+  Apache-2.0); `identifier` is **empty**.
 - `docs/manuscript/config.yaml` → `publication:` — `doi`, `version_doi`, and
   `version_record` are empty and `published_artifacts` is `{}`; the
   `zenodo_description` and keywords are already written.

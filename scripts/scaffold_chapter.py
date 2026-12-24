@@ -15,6 +15,7 @@ fill the stubs.
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 from _bootstrap import PROJECT as PROJECT_DIR, ensure_project_paths
 
@@ -24,7 +25,13 @@ ensure_project_paths()
 def main() -> int:
     """CLI entry point."""
     from textbook import content
-    from textbook.config import iter_chapters, iter_unit_intros, load_config
+    from textbook.config import (
+        is_confined_to,
+        iter_chapters,
+        iter_unit_intros,
+        load_config,
+        validate_config,
+    )
     from textbook_io import write_text_atomic
     from textbook_logging import get_logger
 
@@ -32,10 +39,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Scaffold missing textbook stub files")
     parser.add_argument("--force", action="store_true", help="Overwrite existing files")
     parser.add_argument("--part", help="Only scaffold chapters in this part id (e.g. part_I)")
+    parser.add_argument(
+        "--manuscript",
+        default=str(PROJECT_DIR / "docs" / "manuscript"),
+        help="Manuscript directory containing config.yaml (defaults to docs/manuscript)",
+    )
     args = parser.parse_args()
 
-    manuscript = PROJECT_DIR / "docs" / "manuscript"
+    manuscript = Path(args.manuscript)
     config = load_config(manuscript)
+    problems = validate_config(config)
+    if problems:
+        for problem in problems:
+            print(f"[scaffold_chapter] invalid config: {problem}")
+        return 1
+
+    def display(path):
+        return path.relative_to(PROJECT_DIR) if is_confined_to(path, PROJECT_DIR) else path
 
     written = 0
     skipped = 0
@@ -47,12 +67,15 @@ def main() -> int:
         if args.part and intro.part_id != args.part:
             continue
         intro_path = intro.path(manuscript)
+        if not is_confined_to(intro_path, manuscript):
+            print(f"[scaffold_chapter] refusing to write outside manuscript: {intro_path}")
+            return 1
         intro_text = content.scaffold_unit_intro(intro, chapters_by_part.get(intro.part_id, []))
         if intro_path.exists() and not args.force:
             skipped += 1
         else:
             write_text_atomic(intro_path, intro_text)
-            print(f"  ✓ {intro_path.relative_to(PROJECT_DIR)}")
+            print(f"  ✓ {display(intro_path)}")
             written += 1
 
     for chapter in iter_chapters(config):
@@ -70,11 +93,14 @@ def main() -> int:
             ),
         ]
         for path, text in targets:
+            if not is_confined_to(path, manuscript):
+                print(f"[scaffold_chapter] refusing to write outside manuscript: {path}")
+                return 1
             if path.exists() and not args.force:
                 skipped += 1
                 continue
             write_text_atomic(path, text)
-            print(f"  ✓ {path.relative_to(PROJECT_DIR)}")
+            print(f"  ✓ {display(path)}")
             written += 1
 
     logger.info("scaffold complete: %d written, %d skipped", written, skipped)

@@ -14,7 +14,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "omnilattice-textbook"
 version = "0.1.2"
-license = {text = "CC-BY-4.0"}
+license = {text = "Apache-2.0"}
 description = "The Infinite Octaves Omni-Lattice Textbook — modular synthesis of the SynthOBS engine papers."
 authors = [{name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}]
 requires-python = ">=3.11"
