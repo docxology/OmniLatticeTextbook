@@ -194,6 +194,10 @@ def validate_config(config: dict[str, Any]) -> list[str]:
     book = config.get("book")
     if not isinstance(book, dict) or not book.get("title"):
         issues.append("book.title is required")
+    if isinstance(book, dict):
+        issues.extend(_validate_cover_image(book.get("cover")))
+
+    issues.extend(_validate_front_matter(config))
 
     parts = unit_blocks(config)
     if not parts:
@@ -314,6 +318,71 @@ def _validate_appendices(config: dict[str, Any]) -> list[str]:
     return issues
 
 
+def _validate_cover_image(cover: Any) -> list[str]:
+    """Validate ``book.cover.image`` before a generator derives a write path."""
+    if cover is None:
+        return []
+    if not isinstance(cover, dict):
+        return ["book.cover must be a mapping"]
+    image = cover.get("image")
+    if image is None:
+        return []
+    if not isinstance(image, str) or not image.strip():
+        return ["book.cover.image must be a non-empty relative path"]
+    issues: list[str] = []
+    path = PurePosixPath(image)
+    if image.startswith(("/", "\\")) or path.is_absolute():
+        issues.append("book.cover.image must be relative")
+    if "\\" in image or any(part == ".." for part in path.parts):
+        issues.append("book.cover.image must not contain path traversal")
+    if not image.endswith(".png"):
+        issues.append("book.cover.image must end with .png")
+    return issues
+
+
+def _validate_front_matter(config: dict[str, Any]) -> list[str]:
+    """Validate front-matter source files declared in config."""
+    front_matter = config.get("front_matter")
+    if front_matter is None:
+        return []
+    if not isinstance(front_matter, dict):
+        return ["front_matter must be a mapping"]
+    files = front_matter.get("files", [])
+    if not isinstance(files, list):
+        return ["front_matter.files must be a list"]
+    issues: list[str] = []
+    seen: set[str] = set()
+    for index, entry in enumerate(files):
+        if not isinstance(entry, dict) or not isinstance(entry.get("file"), str):
+            issues.append(f"front_matter.files[{index}] must have a file")
+            continue
+        filename = entry["file"]
+        issues.extend(_validate_relative_path(filename, f"front_matter file {filename}", markdown=True))
+        if filename in seen:
+            issues.append(f"duplicate front_matter file: {filename}")
+        seen.add(filename)
+    return issues
+
+
+def cover_image_path(config: dict[str, Any], manuscript_dir: Path) -> Path:
+    """Return the resolved cover image path, confined to ``manuscript_dir``."""
+    book = config.get("book", {})
+    if not isinstance(book, dict):
+        raise ValueError("book must be a mapping")
+    cover = book.get("cover", {})
+    if cover is None:
+        cover = {}
+    if not isinstance(cover, dict):
+        raise ValueError("book.cover must be a mapping")
+    image = cover.get("image", "assets/cover/omnilattice_cover.png")
+    if not isinstance(image, str) or not image:
+        raise ValueError("book.cover.image must be a non-empty relative path")
+    candidate = (Path(manuscript_dir) / image).resolve()
+    if not is_confined_to(candidate, manuscript_dir):
+        raise ValueError(f"cover image path escapes manuscript root: {image}")
+    return candidate
+
+
 def is_confined_to(path: Path, root: Path) -> bool:
     """Return ``True`` when ``path`` resolves inside ``root``."""
     try:
@@ -355,6 +424,7 @@ __all__ = [
     "ChapterRef",
     "DEFAULT_MANUSCRIPT",
     "UnitIntroRef",
+    "cover_image_path",
     "declared_chapter_paths",
     "declared_appendix_paths",
     "declared_unit_intro_paths",

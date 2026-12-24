@@ -23,7 +23,7 @@ ensure_project_paths()
 def main() -> int:
     """CLI entry point."""
     from textbook_logging import get_logger
-    from textbook.config import load_config
+    from textbook.config import cover_image_path, is_confined_to, load_config, validate_config
     from visualization.gallery import generate_gallery_figures
     from visualization.plots import generate_all_figures, omnilattice_cover
     from visualization.registry import write_figure_registry
@@ -37,15 +37,24 @@ def main() -> int:
         help="Skip the plot-type gallery (figures/gallery/).",
     )
     args = parser.parse_args()
+    config = load_config()
+    config_problems = validate_config(config)
+    if config_problems:
+        for problem in config_problems:
+            print(f"[generate_figures] invalid config: {problem}")
+        return 1
     paths = generate_all_figures(args.output_dir)
     for path in paths:
         print(f"  ✓ {path}")
 
     # The book cover is a tracked manuscript asset, not an output/ artifact:
     # regenerate it from config's book.cover.image location.
-    config = load_config()
-    cover_image = str(config.get("book", {}).get("cover", {}).get("image", "assets/cover/omnilattice_cover.png"))
-    cover_dir = PROJECT_DIR / "docs" / "manuscript" / Path(cover_image).parent
+    manuscript_dir = (PROJECT_DIR / "docs" / "manuscript").resolve()
+    cover_path = cover_image_path(config, manuscript_dir)
+    cover_dir = cover_path.parent
+    if not is_confined_to(cover_dir, manuscript_dir):
+        print(f"[generate_figures] refusing to write cover outside manuscript: {cover_dir}")
+        return 1
     cover_path = omnilattice_cover(cover_dir)
     print(f"  ✓ {cover_path}")
     paths.append(cover_path)

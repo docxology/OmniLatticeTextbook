@@ -15,6 +15,10 @@ PROJECT = Path(__file__).resolve().parent.parent
 MANUSCRIPT = PROJECT / "docs" / "manuscript"
 
 
+def _filled(text: str) -> str:
+    return text.replace("<!-- STUB", "<!-- FILLED").replace("TODO:", "DONE:").replace("TKTK", "Complete")
+
+
 def test_run_manuscript_audit_real_project_passes():
     config = load_config(MANUSCRIPT)
     report = run_manuscript_audit(PROJECT, config)
@@ -105,8 +109,12 @@ def test_run_manuscript_audit_require_complete_rejects_scaffold(tmp_path):
     chapter.path(manuscript).write_text(content.scaffold_chapter(chapter), encoding="utf-8")
     (manuscript / "labs" / "part_I").mkdir(parents=True)
     (manuscript / "questions" / "part_I").mkdir(parents=True)
-    (manuscript / "labs" / "part_I" / "lab_chapter.md").write_text("# Lab\n", encoding="utf-8")
-    (manuscript / "questions" / "part_I" / "q_chapter.md").write_text("# Questions\n", encoding="utf-8")
+    (manuscript / "labs" / "part_I" / "lab_chapter.md").write_text(
+        content.scaffold_lab(chapter), encoding="utf-8"
+    )
+    (manuscript / "questions" / "part_I" / "q_chapter.md").write_text(
+        content.scaffold_question_bank(chapter), encoding="utf-8"
+    )
     config = {
         "book": {"title": "t"},
         "units": [
@@ -142,17 +150,16 @@ def test_run_manuscript_audit_require_complete_accepts_filled_section(tmp_path):
         title="Chapter",
         enabled=True,
     )
-    filled = (
-        content.scaffold_chapter(chapter)
-        .replace("<!-- STUB", "<!-- FILLED")
-        .replace("TODO:", "DONE:")
-        .replace("TKTK", "Complete")
-    )
+    filled = _filled(content.scaffold_chapter(chapter))
     chapter.path(manuscript).write_text(filled, encoding="utf-8")
     (manuscript / "labs" / "part_I").mkdir(parents=True)
     (manuscript / "questions" / "part_I").mkdir(parents=True)
-    (manuscript / "labs" / "part_I" / "lab_chapter.md").write_text("# Lab\n", encoding="utf-8")
-    (manuscript / "questions" / "part_I" / "q_chapter.md").write_text("# Questions\n", encoding="utf-8")
+    (manuscript / "labs" / "part_I" / "lab_chapter.md").write_text(
+        _filled(content.scaffold_lab(chapter)), encoding="utf-8"
+    )
+    (manuscript / "questions" / "part_I" / "q_chapter.md").write_text(
+        _filled(content.scaffold_question_bank(chapter)), encoding="utf-8"
+    )
     config = {
         "book": {"title": "t"},
         "units": [

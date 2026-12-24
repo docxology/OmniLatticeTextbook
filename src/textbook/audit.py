@@ -104,6 +104,7 @@ def _audit_chapter(
     stubs = content.count_stub_markers(text)
     words = content.count_words(text)
 
+    companion_issues: list[str] = []
     for label, path in (("lab", lab_path), ("question", question_path)):
         if not path.exists():
             _record_problem(
@@ -111,14 +112,24 @@ def _audit_chapter(
                 f"missing {label} file: {path.relative_to(project_dir)}",
                 require_present=require_present,
             )
-        elif require_complete:
-            companion_stubs = content.count_stub_markers(path.read_text(encoding="utf-8"))
+            continue
+        companion_text = path.read_text(encoding="utf-8")
+        if label == "lab":
+            file_issues = content.validate_lab(companion_text, chapter.part_id, chapter.stem)
+        else:
+            file_issues = content.validate_question_bank(companion_text, chapter.part_id, chapter.stem)
+        for issue in file_issues:
+            message = f"{path.relative_to(project_dir)}: {issue}"
+            companion_issues.append(message)
+            problems.append(message)
+        if require_complete:
+            companion_stubs = content.count_stub_markers(companion_text)
             if companion_stubs:
                 problems.append(f"{path.relative_to(project_dir)}: {companion_stubs} stub markers remaining")
 
     status = _section_status(
         section=f"{chapter.part_id}/{chapter.file}",
-        structural_issues=bool(issues),
+        structural_issues=bool(issues) or bool(companion_issues),
         stubs=stubs,
         require_complete=require_complete,
         problems=problems,

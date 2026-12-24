@@ -283,6 +283,40 @@ def test_numeric_fact_receipt_reports_fail_on_bad_registry(tmp_path):
     assert any("missing source" in issue for issue in receipt["issues"])
 
 
+@pytest.mark.parametrize(
+    "registry",
+    sorted((PROJECT / "data").glob("numeric_facts*.yaml")),
+    ids=lambda path: path.name,
+)
+def test_every_numeric_fact_registry_is_source_bound(registry):
+    assert validate_numeric_facts(registry, project_root=PROJECT) == ()
+
+
+@pytest.mark.parametrize(
+    "ledger",
+    sorted((PROJECT / "data").glob("*.yaml")),
+    ids=lambda path: path.name,
+)
+def test_evidence_registry_lists_stay_within_collector_cap(ledger):
+    data = yaml.safe_load(ledger.read_text(encoding="utf-8"))
+    assert isinstance(data, dict)
+    for key, value in data.items():
+        if isinstance(value, list):
+            assert len(value) <= 256, f"{ledger.name}:{key} has {len(value)} items"
+
+
+def test_claim_ledger_chunks_preserve_unique_claims():
+    ledgers = sorted((PROJECT / "data").glob("claim_ledger*.yaml"))
+    assert ledgers
+    claim_ids: list[str] = []
+    for ledger in ledgers:
+        data = yaml.safe_load(ledger.read_text(encoding="utf-8"))
+        claim_ids.extend(claim["claim_id"] for claim in data["claims"])
+    assert len(claim_ids) == len(set(claim_ids))
+    assert "num-evidence-442-part-ii-crystalline-field-md" in claim_ids
+    assert "num-evidence-443-part-ii-crystalline-field-md" in claim_ids
+
+
 # --- validate_diagram_inventory negative controls ---------------------------
 
 

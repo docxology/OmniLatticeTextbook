@@ -62,8 +62,22 @@ def test_run_manuscript_audit_skips_non_directory_part_glob(tmp_path):
     (manuscript / "labs" / "part_I").mkdir(parents=True)
     (manuscript / "questions" / "part_I").mkdir(parents=True)
     _write_contract_satisfying_chapter(part / "a.md")
-    (manuscript / "labs" / "part_I" / "lab_a.md").write_text("# Lab\n", encoding="utf-8")
-    (manuscript / "questions" / "part_I" / "q_a.md").write_text("# Q\n", encoding="utf-8")
+    from textbook import content
+    from textbook.config import ChapterRef
+
+    chapter = ChapterRef(
+        part_id="part_I",
+        part_label="I",
+        part_title="P",
+        directory="part_I",
+        file="a.md",
+        title="A",
+        enabled=True,
+    )
+    (manuscript / "labs" / "part_I" / "lab_a.md").write_text(content.scaffold_lab(chapter), encoding="utf-8")
+    (manuscript / "questions" / "part_I" / "q_a.md").write_text(
+        content.scaffold_question_bank(chapter), encoding="utf-8"
+    )
     # A file named like a part_* directory must be ignored (not treated as a dir).
     (manuscript / "part_0").write_text("not a directory\n", encoding="utf-8")
     report = run_manuscript_audit(tmp_path, _CONFIG_WITH_PROJECT)
@@ -132,8 +146,26 @@ def test_run_manuscript_audit_reports_missing_companion_stubs_when_complete(tmp_
     labs.mkdir(parents=True)
     questions.mkdir(parents=True)
     _write_contract_satisfying_chapter(part / "a.md")
-    (labs / "lab_a.md").write_text("# Lab with no stub\n", encoding="utf-8")
-    (questions / "q_a.md").write_text("# Q with <!-- STUB --> marker\n", encoding="utf-8")
+    from textbook import content
+    from textbook.config import ChapterRef
+
+    chapter = ChapterRef(
+        part_id="part_I",
+        part_label="I",
+        part_title="P",
+        directory="part_I",
+        file="a.md",
+        title="A",
+        enabled=True,
+    )
+    filled_lab = (
+        content.scaffold_lab(chapter)
+        .replace("<!-- STUB", "<!-- FILLED")
+        .replace("TODO:", "DONE:")
+        .replace("TKTK", "Complete")
+    )
+    (labs / "lab_a.md").write_text(filled_lab, encoding="utf-8")
+    (questions / "q_a.md").write_text(content.scaffold_question_bank(chapter), encoding="utf-8")
 
     config = {
         "book": {"title": "t"},
@@ -152,3 +184,39 @@ def test_run_manuscript_audit_reports_missing_companion_stubs_when_complete(tmp_
 
     complete = run_manuscript_audit(tmp_path, config, require_complete=True)
     assert any("stub markers remaining" in p for p in complete.problems)
+
+
+def test_run_manuscript_audit_flags_missing_companion_h1_labels(tmp_path):
+    """A lab or question bank missing its labelled H1 fails the audit gate."""
+    manuscript = tmp_path / "docs" / "manuscript"
+    part = manuscript / "part_I"
+    labs = manuscript / "labs" / "part_I"
+    questions = manuscript / "questions" / "part_I"
+    part.mkdir(parents=True)
+    labs.mkdir(parents=True)
+    questions.mkdir(parents=True)
+    _write_contract_satisfying_chapter(part / "a.md")
+    from textbook import content
+    from textbook.config import ChapterRef
+
+    chapter = ChapterRef(
+        part_id="part_I",
+        part_label="I",
+        part_title="P",
+        directory="part_I",
+        file="a.md",
+        title="A",
+        enabled=True,
+    )
+    (labs / "lab_a.md").write_text(
+        content.scaffold_lab(chapter).replace("{#sec:lab_part_I_a}", ""), encoding="utf-8"
+    )
+    (questions / "q_a.md").write_text(
+        content.scaffold_question_bank(chapter).replace("{#sec:q_part_I_a}", ""), encoding="utf-8"
+    )
+
+    report = run_manuscript_audit(tmp_path, _CONFIG_WITH_PROJECT)
+
+    assert any("labs/part_I/lab_a.md: missing required H1 label" in p for p in report.problems)
+    assert any("questions/part_I/q_a.md: missing required H1 label" in p for p in report.problems)
+    assert any("FAIL" in row for row in report.rows)

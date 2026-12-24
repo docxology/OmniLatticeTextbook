@@ -703,8 +703,8 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-254-labs-part-ii-lab-crystalline-field-md
   source: docs/manuscript/labs/part_II/lab_crystalline-field.md
-  needle: of $\approx 11.09$ — this is why `octave_term` requires an explicit
-  value: 11.09
+  needle: a factor of about $76.006211$
+  value: 76.006211
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-255-labs-part-ii-lab-crystalline-field-md
@@ -1189,10 +1189,8 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-406-part-i-fractal-constant-md
   source: docs/manuscript/part_I/fractal-constant.md
-  needle: '<!-- alt: A log-scale plot showing Phi raised to successive powers n = 1 through 6 rising along
-    a straight line from about 1.618 to about 17.944, with Fibonacci-ratio markers at 1.6 and about 1.618182
-    converging on a horizontal reference line at Phi ≈ 1.618. -->'
-  value: 17.944
+  needle: rising along a straight line from 1.618034 to 17.944272
+  value: 17.944272
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-408-part-i-fractal-constant-md
@@ -1353,8 +1351,8 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-457-part-ii-crystalline-field-md
   source: docs/manuscript/part_II/crystalline-field.md
-  needle: 'a factor of $\approx 11.09$ apart (note $11.090170 = \Phi^5$: the exponent'
-  value: 11.09
+  needle: '6.854102,\ 11.090170,\ 17.944272$, the ladder widens geometrically.'
+  value: 11.090170
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-458-part-ii-crystalline-field-md
@@ -1464,8 +1462,7 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-491-part-ii-proton-theater-md
   source: docs/manuscript/part_II/proton-theater.md
-  needle: log-scale offset of $\pm\ln\Phi \approx \pm 0.481212$.](../../output/figures/part_II_proton-theater.png){#fig:part_II_proton-theater
-    width=90%}
+  needle: offsets $\pm\ln\Phi \approx \pm 0.481212$.
   value: 0.481212
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
@@ -1545,17 +1542,14 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-518-part-iii-invisible-frontier-md
   source: docs/manuscript/part_III/invisible-frontier.md
-  needle: '![Visibility threshold frontier curve: the chapter''s logistic visibility model, the fraction
-    $V(t)$ of the "second chart" that a linear-awareness frame registers as cumulative exposure $t$ grows,
-    drawn for $V_0 = 0.05$ and $r = 1$. The frontier is the steep region around the half-visibility crossing
-    at $t = \ln 19 \approx 2.94$.](../../output/figures/part_III_invisible-frontier.png){#fig:part_III_invisible-frontier
-    width=90%}'
+  needle: 'The frontier is the steep region around the half-visibility crossing at $t = \ln 19 \approx 2.94$,
+    where exposure changes visibility fastest.'
   value: 2.94
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-519-part-iii-invisible-frontier-md
   source: docs/manuscript/part_III/invisible-frontier.md
-  needle: '<!-- alt: An S-shaped logistic curve rising from 0.05 toward 1.0 as exposure t increases, crossing
+  needle: '<!-- alt: S-shaped logistic curve rising from 0.05 toward 1.0 as exposure t increases, crossing
     the half-visibility line near t = 2.9; the steep region around the crossing is shaded and labelled
     as the frontier. -->'
   value: 2.9

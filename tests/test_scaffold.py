@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -81,3 +82,37 @@ def test_scaffold_cli_writes_under_the_selected_manuscript(tmp_path):
     assert (manuscript / "part_I" / "chapter.md").is_file()
     assert (manuscript / "labs" / "part_I" / "lab_chapter.md").is_file()
     assert (manuscript / "questions" / "part_I" / "q_chapter.md").is_file()
+
+
+def test_scaffold_cli_accepts_relative_manuscript_path():
+    with tempfile.TemporaryDirectory(prefix=".tmp-scaffold-", dir=PROJECT) as temp_dir:
+        manuscript = Path(temp_dir) / "manuscript"
+        config = {
+            "book": {"title": "t"},
+            "units": [
+                {
+                    "id": "part_I",
+                    "title": "P",
+                    "directory": "part_I",
+                    "chapters": [{"file": "chapter.md", "title": "Chapter"}],
+                }
+            ],
+        }
+        _write_config(manuscript, config)
+        relative_manuscript = manuscript.relative_to(PROJECT)
+
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manuscript", str(relative_manuscript)],
+            cwd=PROJECT,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert "Traceback" not in result.stderr
+        assert str(relative_manuscript / "part_I" / "chapter.md") in result.stdout
+        assert (manuscript / "part_I" / "chapter.md").is_file()
+        assert (manuscript / "labs" / "part_I" / "lab_chapter.md").is_file()
+        assert (manuscript / "questions" / "part_I" / "q_chapter.md").is_file()

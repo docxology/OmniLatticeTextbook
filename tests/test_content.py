@@ -138,3 +138,50 @@ def test_validate_unit_intro_requires_heading_and_cross_refs():
     joined = " ".join(issues)
     assert "missing H1 title" in joined
     assert "cross-reference" in joined
+
+
+def test_validate_lab_requires_labelled_h1_and_sections():
+    chapter = _chapter()
+    lab = content.scaffold_lab(chapter)
+    assert content.validate_lab(lab, chapter.part_id, chapter.stem) == []
+
+    missing_label = lab.replace("{#sec:lab_part_I_first_principles}", "")
+    issues = content.validate_lab(missing_label, chapter.part_id, chapter.stem)
+    assert "missing required H1 label: {#sec:lab_part_I_first_principles}" in issues
+
+    missing_section = lab.replace("## Reflection", "## Closing")
+    issues = content.validate_lab(missing_section, chapter.part_id, chapter.stem)
+    assert "missing required section: '## Reflection'" in issues
+
+
+def test_validate_question_bank_requires_labelled_h1_and_sections():
+    chapter = _chapter()
+    questions = content.scaffold_question_bank(chapter)
+    assert content.validate_question_bank(questions, chapter.part_id, chapter.stem) == []
+
+    missing_label = questions.replace("{#sec:q_part_I_first_principles}", "")
+    issues = content.validate_question_bank(missing_label, chapter.part_id, chapter.stem)
+    assert "missing required H1 label: {#sec:q_part_I_first_principles}" in issues
+
+    missing_section = questions.replace("## Synthesis", "## Summary")
+    issues = content.validate_question_bank(missing_section, chapter.part_id, chapter.stem)
+    assert "missing required section: '## Synthesis'" in issues
+
+
+def test_collect_cross_reference_problems_reports_dangling_reference():
+    documents = {
+        "chapter.md": "See [@fig:missing] and [@sec:present].\n\n{#fig:present}\n{#sec:present}\n",
+    }
+    assert content.collect_cross_reference_problems(documents) == [
+        "chapter.md: unresolved cross-reference [@fig:missing]",
+    ]
+
+
+def test_collect_cross_reference_problems_ignores_fences_and_placeholders():
+    documents = {
+        "chapter.md": (
+            "```markdown\nSee [@fig:missing] and {#fig:other}.\n```\n\n"
+            "Placeholders [@fig:..], [@tbl:...], and [@sec:<part>_<stem>] are ignored.\n"
+        ),
+    }
+    assert content.collect_cross_reference_problems(documents) == []

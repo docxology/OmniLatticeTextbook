@@ -13,6 +13,7 @@ from textbook.config import (
     DEFAULT_MANUSCRIPT,
     ChapterRef,
     UnitIntroRef,
+    cover_image_path,
     declared_chapter_paths,
     declared_unit_intro_paths,
     is_confined_to,
@@ -350,3 +351,54 @@ def test_is_confined_to_accepts_child_and_rejects_traversal(tmp_path):
     assert is_confined_to(root / "part_I" / "chapter.md", root) is True
     assert is_confined_to(tmp_path / "outside.md", root) is False
     assert is_confined_to(root / ".." / "outside.md", root) is False
+
+
+def _config_with_cover(image: str) -> dict:
+    return {
+        "book": {"title": "t", "cover": {"image": image}},
+        "units": [
+            {
+                "id": "part_I",
+                "title": "P",
+                "directory": "part_I",
+                "chapters": [{"file": "chapter.md", "title": "Chapter"}],
+            }
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    "image,needle",
+    [
+        ("../../../outside.png", "path traversal"),
+        ("/absolute/cover.png", "must be relative"),
+        ("assets\\cover.png", "path traversal"),
+        ("assets/cover/cover.jpg", "must end with .png"),
+    ],
+)
+def test_validate_config_rejects_unsafe_cover_image(image, needle):
+    issues = validate_config(_config_with_cover(image))
+    assert any(needle in issue for issue in issues), issues
+
+
+def test_validate_config_accepts_confined_cover_image():
+    assert validate_config(_config_with_cover("assets/cover/omnilattice_cover.png")) == []
+
+
+def test_cover_image_path_rejects_traversal_without_writing(tmp_path):
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    outside = tmp_path / "outside.png"
+    config = _config_with_cover("../../outside.png")
+
+    assert any("path traversal" in issue for issue in validate_config(config))
+    with pytest.raises(ValueError, match="escapes manuscript root"):
+        cover_image_path(config, manuscript)
+    assert not outside.exists()
+
+
+def test_cover_image_path_returns_confined_path(tmp_path):
+    manuscript = tmp_path / "docs" / "manuscript"
+    config = _config_with_cover("assets/cover/omnilattice_cover.png")
+    path = cover_image_path(config, manuscript)
+    assert path == (manuscript / "assets" / "cover" / "omnilattice_cover.png").resolve()
