@@ -85,8 +85,8 @@ src/textbook/
   matplotlib figure deterministically: the four generic **worked** figures
   (driven by `models.py`) plus one **canonical chapter figure** per chapter —
   30 in all, named `<part_id>_<stem>.png` to match the
-  `![...](../../output/figures/<part_id>_<stem>.png)` path each chapter
-  references. The deterministic cover
+  chapter figure path `../../output/figures/<part_id>_<stem>.png` (the image
+  syntax uses that path without a literal placeholder link). The deterministic cover
   (`manuscript/assets/cover/omnilattice_cover.png`) is a tested artifact too.
 - [`src/mermaid/`](../src/mermaid) reads
   [`diagram_specs.yaml`](../src/mermaid/diagram_specs.yaml) (31 specs) and

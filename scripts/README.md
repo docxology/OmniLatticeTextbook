@@ -14,6 +14,7 @@ computation, validation, and rendering lives in `src/`.
 | `analysis.py` | Run the worked models and emit a small JSON data artifact. All maths comes from `textbook.models`; the script only does I/O. | `uv run python scripts/analysis.py` | `output/data/` |
 | `scaffold_chapter.py` | Author tool — materialise missing unit intro / chapter / lab / question stub files declared in `config.yaml`. Delegates to `textbook.content`. Existing files untouched unless `--force`. | `uv run python scripts/scaffold_chapter.py` | `manuscript/{<part>,labs,questions}/` |
 | `audit_textbook_quality.py` | Quality gate — delegates to `textbook.audit.run_manuscript_audit`. Strict by default; `--lenient` skips missing-file failures only. | `uv run python scripts/audit_textbook_quality.py` | stdout (gate; no files) |
+| `verify_clean_checkout_render.py` | Local release gate — clones the pinned Template commit and current textbook into a temporary clean checkout, renders configured formats, validates sections/tokens/figures/artifacts/receipts via `textbook.render_verification`, and archives `rendered/verification/clean-checkout-render.json`. | `uv run --locked python scripts/verify_clean_checkout_render.py` | `rendered/verification/clean-checkout-render.json` |
 
 ## Growing the book
 
