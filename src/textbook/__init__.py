@@ -11,3 +11,5 @@ Modules:
     contracts  — source-bound contract checks (config-shape parity, numeric
                  facts, diagram inventory)
 """
+
+__version__ = "0.1.2"
