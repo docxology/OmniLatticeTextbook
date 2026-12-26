@@ -84,6 +84,22 @@ Slides are disabled in the configuration. The PDF uses numeric citations to
 disambiguate the same-author, same-year corpus. The bibliography retains all
 original records and URLs; web and office editions use Pandoc's citations.
 
+## Automated clean-checkout render gate
+
+After installing the pinned toolchain above, run the local release gate:
+
+```bash
+uv run --locked python scripts/verify_clean_checkout_render.py
+```
+
+It clones the pinned Template commit and the current committed textbook into a
+temporary clean checkout, executes Stages 03 and 04, validates every configured
+format plus section/stub/token/figure/receipt completeness, and archives a small
+JSON report at
+[`rendered/verification/clean-checkout-render.json`](../rendered/verification/README.md).
+The gate exits non-zero on any missing artifact or failed check; the report
+records the exact textbook commit, Template commit, tool versions, and checks.
+
 ## Replay the four-reader diagram check
 
 For a compatibility replay of textbook source `b864247c014ba77d4034cbc155fc903fa0a3a39e`,
