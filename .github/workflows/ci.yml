@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,9 +13,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: astral-sh/setup-uv@v10.4.2
-
-      - name: Test
-        run: uv run --no-progress --extra dev python -m pytest tests/ --cov=src --cov-fail-under=90
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - name: Verify locked environment
+        run: uv lock --check
+      - name: Sync locked development environment
+        run: uv sync --locked --extra dev
+      - name: Run test suite with coverage gate
+        run: uv run --locked --no-progress python -m pytest tests/ --cov=src --cov-fail-under=90
+      - name: Audit textbook completeness
+        run: uv run --locked --no-progress python scripts/audit_textbook_quality.py --require-complete
