@@ -197,9 +197,9 @@ The EGS Lattice-Linear Gateway replaces N siloed management windows with one sha
 
 - **Simulator page** — <https://www.ssvibelandiaquestfest24x365.com/special-projects/pdvsa-gateway-ops> [@mendez2026pdvsaGateway]: the interactive console this chapter formalises; the meta description itself carries the honesty-first framing.
 - **Ship-blog mockup note** — <https://www.ssvibelandiaquestfest24x365.com/ship-blog/pdvsa-gateway-ops-mockup> [@mendez2026pdvsaMockup]: the filing note with the standalone nest (`research/synthobs-pdvsa-gateway-ops-mockup/`, empirics E1–E6) and GitHub repository <https://github.com/FractiAI/synthobs-pdvsa-gateway-ops-mockup>.
-- @mendez2026catalog — the catalog-architecture grammar that the gateway's nine-takeaway, each-card-opens-its-paper wiring instantiates.
-- @mendez2026cmosProtonic — the substrate-layer pin that the gateway's dual-lock companion filing explicitly does not displace; see [@sec:part_III_cmos-protonic].
-- @mendez2026stack — the model → lattice → agent ascent along which the gateway's grammar (lattice layer) and desks (agent layer) separate; see [@sec:part_III_moving-up-stack].
+- [@mendez2026catalog] — the catalog-architecture grammar that the gateway's nine-takeaway, each-card-opens-its-paper wiring instantiates.
+- [@mendez2026cmosProtonic] — the substrate-layer pin that the gateway's dual-lock companion filing explicitly does not displace; see [@sec:part_III_cmos-protonic].
+- [@mendez2026stack] — the model → lattice → agent ascent along which the gateway's grammar (lattice layer) and desks (agent layer) separate; see [@sec:part_III_moving-up-stack].
 
 ## Practice
 

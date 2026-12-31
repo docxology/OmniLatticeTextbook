@@ -408,11 +408,11 @@ causation, Fair Exchange clause in force.
 - Live dual-clock · prime-ladder demonstration panel:
   <https://www.ssvibelandiaquestfest24x365.com/demonstrations#overlap> — the
   paper's own interactive "try it yourself" surface.
-- @mendez2026eddyMirror — the Eddy-Current Mirror sibling on shelf #22; read it
+- [@mendez2026eddyMirror] — the Eddy-Current Mirror sibling on shelf #22; read it
   for the brake side of the Higgs–eddy rhyme.
-- @mendez2026higgsGate — the Higgs-gate mass-slowing filing of
+- [@mendez2026higgsGate] — the Higgs-gate mass-slowing filing of
   [@sec:part_I_higgs-awareness]; the Higgs side of the rhyme.
-- @mendez2026catalog — the corpus's statement of catalog architecture and the
+- [@mendez2026catalog] — the corpus's statement of catalog architecture and the
   honesty-first protocol that scopes every filing in this chapter.
 
 ## Practice

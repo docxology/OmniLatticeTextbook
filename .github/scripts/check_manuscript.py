@@ -243,6 +243,31 @@ def validate_sources(root: Path) -> tuple[list[str], list[str], dict[str, str]]:
             names = list(files)
             check("manuscript.files", f"{len(names)} section(s)", ok=True)
 
+    # A numbered paper section at the top level switches Template out of
+    # textbook discovery, even when it is absent from the validation list.
+    shadows = sorted(
+        path.name for path in base.iterdir()
+        if path.is_file() and path.suffix.lower() == ".md" and path.stem[0].isdigit()
+    )
+    check(
+        "manuscript.book_layout",
+        ", ".join(shadows) or "no competing numbered sections",
+        ok=not shadows,
+    )
+    support = {"AGENTS.md", "README.md", "SYNTAX.md", "preamble.md"}
+    chapters = {
+        path.relative_to(base).as_posix()
+        for path in base.rglob("*.md")
+        if path.is_file() and path.name not in support
+    }
+    omitted = sorted(chapters - set(names))
+    extra = sorted(set(names) - chapters)
+    check(
+        "manuscript.book_inventory",
+        f"unlisted={omitted}, unexpected={extra}, duplicates={len(names) - len(set(names))}",
+        ok=not omitted and not extra and len(names) == len(set(names)),
+    )
+
     base_resolved = base.resolve()
     missing: list[str] = []
     placeholders: list[str] = []

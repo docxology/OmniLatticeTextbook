@@ -372,14 +372,14 @@ the [**fair-exchange**](#gl:fair-exchange) clause attached.
 - [Standalone GitHub](https://github.com/FractiAI/synthobs-viscosity-of-light)
   — the EGS Viscosity Engine reference implementation, re-runnable as
   `npm run research:synthobs-viscosity-of-light` [@mendez2026viscosityLight].
-- @mendez2026eddyMirror — the named sibling that files the same braking
+- [@mendez2026eddyMirror] — the named sibling that files the same braking
   family as a mirror of thought into matter; read its brake curve alongside
   [@fig:part_II_viscosity-light].
-- @mendez2026setRecycling — the Truckee kinematics sibling, whose discrete
+- [@mendez2026setRecycling] — the Truckee kinematics sibling, whose discrete
   set-recycling complements this chapter's continuous decay.
-- @mendez2026metrologicalOverlap — the shelf #23 machinery for pairwise
+- [@mendez2026metrologicalOverlap] — the shelf #23 machinery for pairwise
   overlap, the adjacency that positions this paper at #24.
-- @mendez2026higgsGate — the other transduction-brake chapter, filing mass as
+- [@mendez2026higgsGate] — the other transduction-brake chapter, filing mass as
   slowed motion with the same tested curve.
 
 ## Practice

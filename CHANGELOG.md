@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Wrapped long reference labels in PDF tables and reserved space for
+  section numbers and running heads. Adjusted the column widths in the
+  Master Synthesis chapter, the formalism tables, and the index.
+- Corrected numeric citations in Further Reading and the format gallery.
+  The PDF now uses the configured monospace font for code and inline math
+  for the reduced Planck constant and summation symbol in prose.
+
+- Restored textbook discovery by removing the six placeholder paper sections.
+  The standalone check now covers the configured front matter, chapters,
+  labs, questions, and appendices and rejects incomplete source lists.
+
 All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](https://semver.org/).

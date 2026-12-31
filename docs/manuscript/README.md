@@ -3,6 +3,15 @@
 This directory holds the authored textbook. The pinned renderer builds
 PDF, HTML, DOCX, and EPUB from the structure in [config.yaml](config.yaml).
 
+## Check the reading order
+
+The renderer follows front matter, unit introductions and chapters, labs,
+question banks, and reference appendices. Keep the top-level `files`
+list in both configurations in that order when editing the book.
+The manuscript check reads that list without installing the renderer.
+Numbered Markdown at the top level switches Template to paper discovery
+and can omit the nested chapters.
+
 ## Browse the chapter parts and labs
 
 | Part | Companion exercises |

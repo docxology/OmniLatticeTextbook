@@ -84,6 +84,17 @@ Slides are disabled in the configuration. The PDF uses numeric citations to
 disambiguate the same-author, same-year corpus. The bibliography retains all
 original records and URLs; web and office editions use Pandoc's citations.
 
+Use bracketed citations such as `[@mendez2026catalog]` with the numeric
+`tufte` bibliography. Write a narrative author's name in prose before the
+bracketed citation. A bare citation key asks Natbib for an author label that
+this style omits. The standalone source tests check Pandoc's citation output
+when Pandoc is on `PATH`.
+
+XeLaTeX uses DejaVu Sans Mono for code, including Greek letters and
+approximation signs in comments. Use inline math for mathematical operators
+in prose. After a fresh build, inspect the combined PDF and check the text
+and log for `(author?)` and `Missing character:` respectively.
+
 ## Automated clean-checkout render gate
 
 After installing the pinned toolchain above, run the local release gate:

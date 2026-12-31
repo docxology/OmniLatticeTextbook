@@ -171,10 +171,10 @@ The grammar fixed here is used by every later chapter in this part. The filing c
 ## Further Reading
 
 - Whitepaper: [Nine digits, ninety-nine octaves — a map you can actually walk](https://www.ssvibelandiaquestfest24x365.com/interfaces/whitepaper-surface.html?id=synthobs-99-octave-digits-master-2026-08) — the primary source for this chapter; start with its "simple picture" and the honesty-first line [@mendez2026digitsMaster].
-- @mendez2026catalog — the catalog/protocol-grammar framing this note summarises; read for the architecture vocabulary.
-- @mendez2026masterSynthesis — the Master Synthesis walkthrough of how the corpus papers cross-link through the map's addresses.
-- @mendez2026tensorDecoupling — the digit-by-octave filing of individual constructs into the register bins.
-- @mendez2026zeroOctave — the corpus's treatment of the zero-octave, extending the shelf vocabulary below octave 01.
+- [@mendez2026catalog] — the catalog/protocol-grammar framing this note summarises; read for the architecture vocabulary.
+- [@mendez2026masterSynthesis] — the Master Synthesis walkthrough of how the corpus papers cross-link through the map's addresses.
+- [@mendez2026tensorDecoupling] — the digit-by-octave filing of individual constructs into the register bins.
+- [@mendez2026zeroOctave] — the corpus's treatment of the zero-octave, extending the shelf vocabulary below octave 01.
 
 ## Practice
 

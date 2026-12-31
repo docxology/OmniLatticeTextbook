@@ -115,7 +115,7 @@ graph TD
 ## The filing duality: digit 1 and digit 2
 
 The paper's core construct is a two-drawer filing map for digits, which we
-formalise directly from its claim: "Leading digit **1** (Φ, ℏ mantissa talk)
+formalise directly from its claim: "Leading digit **1** (Φ, $\hbar$ mantissa talk)
 files as **Proton Space**; structural **2** (sole-even prime, 2π) files as
 **Electron Theater**" [@mendez2026protonTheater]. As a catalog rule the map
 reads:
@@ -137,17 +137,17 @@ is collected in [@tbl:part_II_proton-theater_filingmap].
 
 | Term | Corpus definition | Trigger |
 | ---- | ----------------- | ------- |
-| Proton Space | filing category for leading digit **1** (Φ, ℏ mantissa talk) | leading digit 1 |
+| Proton Space | filing category for leading digit **1** (Φ, $\hbar$ mantissa talk) | leading digit 1 |
 | Electron Theater | filing category for structural **2** (sole-even prime, $2\pi$) | structural digit 2 |
 | leading digit 1 | trigger of the Proton Space filing | digit-by-digit read |
 | structural 2 | trigger of the Electron Theater filing; identified with the sole-even prime and $2\pi$ | digit-by-digit read |
 | Φ duality | the page's framing of the 1/2 filing pair under $\Phi$ | og:title framing |
-| ℏ mantissa talk | the reduced-Planck-constant mantissa context assigned to digit 1 | mantissa framing |
+| $\hbar$ mantissa talk | the reduced-Planck-constant mantissa context assigned to digit 1 | mantissa framing |
 
 Two of these rows reach outside the chapter and are worth pausing on. The
 **structural 2** row is explicitly identified with the sole-even prime, which
 is the anchor of the prime-parity filing [@mendez2026primeParity]; we treat
-that filing in full in [@sec:part_I_prime-parity]. And the **ℏ mantissa talk**
+that filing in full in [@sec:part_I_prime-parity]. And the **$\hbar$ mantissa talk**
 row is a framing about *digits of constants*, not about physics: the paper
 assigns the reduced Planck constant's mantissa *context* to digit 1 while
 simultaneously disclaiming any leading-digit causation for $\hbar$
@@ -334,7 +334,7 @@ them:
 
 - **Not a CODATA/SI derivation from Φ** — nothing here derives a physical
   constant's value from the golden ratio; $\Phi$ is a *filing* constant.
-- **Not ħ leading-digit causation** — the "ℏ mantissa talk" of drawer 1 is a
+- **Not ħ leading-digit causation** — the "$\hbar$ mantissa talk" of drawer 1 is a
   digit-of-constants filing context, not a claim that leading digits cause
   physical behaviour.
 - **Not a QED dyad proof** — "Proton" and "Electron" are drawer labels for
@@ -377,7 +377,7 @@ agreement.
 ## Summary
 
 The ship-blog paper "Proton Space · Electron Theater · Φ Duality" files a
-two-drawer catalog map under engine shelf #16: leading digit **1** (Φ, ℏ
+two-drawer catalog map under engine shelf #16: leading digit **1** (Φ, $\hbar$
 mantissa talk) into [**Proton Space**](#gl:proton-space), structural **2**
 (sole-even prime, $2\pi$) into [**Electron Theater**](#gl:electron-theater),
 both under the filing constant $\Phi \approx 1.618$
@@ -411,11 +411,11 @@ hardware.
 - **Reference implementation:** [FractiAI/synthobs-proton-space-electron-theater](https://github.com/FractiAI/synthobs-proton-space-electron-theater)
   — standalone wiring for the digit-filing suite; re-run with
   `npm run research:synthobs-proton-space-electron-theater`.
-- @mendez2026topologyVoid — the companion paper filing zero as the balance
+- [@mendez2026topologyVoid] — the companion paper filing zero as the balance
   node between 1 and 2; read for the equilibrium reading of the void.
-- @mendez2026primeParity — the sole-even prime 2 against odd irreducible
+- [@mendez2026primeParity] — the sole-even prime 2 against odd irreducible
   sets; the structural-2 drawer's arithmetic anchor.
-- @mendez2026volumetricStorage — prime-indexed volumetric storage, the
+- [@mendez2026volumetricStorage] — prime-indexed volumetric storage, the
   shelf's named storage companion.
 
 ## Practice

@@ -10,7 +10,7 @@ other chapters that reference the term, as section cross-references. Anchor
 links are local: click a term to jump to its glossary definition.
 
 | Term | Glossary anchor | Home chapter | Referenced in |
-|------|-----------------|--------------|---------------|
+|------------|------------------|---------|-------------|
 | [**Binary Dyad Anchor**](#gl:binary-dyad-anchor) | `{#gl:binary-dyad-anchor}` | ([@sec:part_I_fractal-constant]) | [@sec:part_I_prime-parity], [@sec:part_I_intro], [@sec:part_III_cmos-protonic], [@sec:part_III_protein-folding], [@sec:part_III_volumetric-storage] |
 | [**C-Bridge**](#gl:c-bridge) | `{#gl:c-bridge}` | ([@sec:part_II_eddy-current-mirror]) | [@sec:part_II_viscosity-light] |
 | [**Catalog Architecture**](#gl:catalog-architecture) | `{#gl:catalog-architecture}` | ([@sec:part_0_living-pem]) | [@sec:part_0_master-synthesis], [@sec:part_0_octave-map], [@sec:part_0_orientation], [@sec:part_0_tensor-decoupling], [@sec:part_0_intro], [@sec:part_I_fractal-constant] (+26 more chapters) |

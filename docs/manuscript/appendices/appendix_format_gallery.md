@@ -293,8 +293,8 @@ Cross-references resolve by label: figure [@fig:gallery_line], table
 
 Citations resolve against `references.bib`: a single source
 [@mendez2026digitsMaster], multiple sources
-[@mendez2026primeParity; @mendez2026eddyMirror], and an in-text form —
-@mendez2026masterSynthesis framed the cascade first. A locator narrows the
+[@mendez2026primeParity; @mendez2026eddyMirror], and a named author —
+Mendez [@mendez2026masterSynthesis] framed the cascade first. A locator narrows the
 reference [@mendez2026catalog, pp. 12–14].
 
 ---
@@ -369,6 +369,6 @@ A horizontal rule separates major shifts in topic (three or more dashes):
 ---
 
 Raw inline HTML is supported only inside `<details>`, `<aside>`, or `<callout>`
-per project style; everything else uses Markdown. Unicode renders directly:
-α, β, γ, Δ, ∑, ∞, ≈, →, Φ. For PDF math, prefer LaTeX (`$\Phi$`) over raw
+per project style; everything else uses Markdown. Unicode and inline math can appear together:
+α, β, γ, Δ, $\sum$, ∞, ≈, →, Φ. For PDF math, prefer LaTeX (`$\Phi$`) over raw
 Unicode in equations.
