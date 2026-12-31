@@ -41,3 +41,19 @@ def test_standalone_gate_rejects_shadow_and_omission(tmp_path: Path) -> None:
     config.write_text(text.replace("  - part_0/orientation.md\n", ""), encoding="utf-8")
     failed = subprocess.run(cmd, capture_output=True, text=True)
     assert failed.returncode == 1 and "manuscript.book_inventory" in failed.stderr
+
+
+@pytest.mark.skipif(shutil.which("pandoc") is None, reason="requires Pandoc's LaTeX writer")
+def test_numeric_bibliography_uses_bracketed_citations() -> None:
+    """The numeric tufte style supplies citation numbers without author labels."""
+    files = load_config(BOOK / "config.yaml")["files"]
+    manuscript = "\n\n".join((BOOK / path).read_text(encoding="utf-8") for path in files)
+    tex = subprocess.run(
+        ["pandoc", "--from=markdown", "--to=latex", "--natbib"],
+        input=manuscript,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert r"\citep{mendez" in tex
+    assert r"\citet{mendez" not in tex

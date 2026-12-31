@@ -379,13 +379,13 @@ holographic timeline switch is claimed as measured physics
   with the standalone reference implementation at
   `github.com/FractiAI/synthobs-tbme-planetary-core-goldilocks`
   [@mendez2026planetaryCore].
-- @mendez2026tensorDecoupling — the 81-facet tensor register filing that the
+- [@mendez2026tensorDecoupling] — the 81-facet tensor register filing that the
   CMB mirror story invokes for engine talk and verification gates.
-- @mendez2026digitsMaster — the Digits × 01–99 engine map under which Lattice
+- [@mendez2026digitsMaster] — the Digits × 01–99 engine map under which Lattice
   Chat loads this paper on nest Infinite Octaves.
-- @mendez2026topologyVoid — zero as equilibrium; the reading companion for the
+- [@mendez2026topologyVoid] — zero as equilibrium; the reading companion for the
   inner-core backtracking slot's passage through zero relative velocity.
-- @mendez2026singularityCrystal — the Part II companion on net-zero balancing,
+- [@mendez2026singularityCrystal] — the Part II companion on net-zero balancing,
   the downstream consumer of coherent execution labels.
 
 ## Practice

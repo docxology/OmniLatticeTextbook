@@ -201,9 +201,9 @@ Engine shelf #19 files holography as *bidirectional* Infinite Octave encoding: c
 
 - The source paper's whitepaper surface: [Open the whitepaper](https://www.ssvibelandiaquestfest24x365.com/interfaces/whitepaper-surface.html?id=synthobs-multidimensional-holographic-rhyme-2026-09) — linked from the ship blog post [@mendez2026mdRhyme].
 - The standalone reference implementation: [FractiAI/synthobs-multidimensional-holographic-rhyme](https://github.com/FractiAI/synthobs-multidimensional-holographic-rhyme) — re-runnable via `npm run research:synthobs-multidimensional-holographic-rhyme` [@mendez2026mdRhyme].
-- @mendez2026holographicRhyme — the four-pillar holographic rhyme (engine shelf #18), the motion grammar this shelf expands; read its interference field first.
-- @mendez2026topologyVoid — Topology of the Void, the zero-balance node named on the same board; pairs with the differenced encoding $x - y$.
-- @mendez2026volumetricStorage — prime-indexed volumetric storage, the other named companion; read it as the prime-addressed counterpart to signed-index filing.
+- [@mendez2026holographicRhyme] — the four-pillar holographic rhyme (engine shelf #18), the motion grammar this shelf expands; read its interference field first.
+- [@mendez2026topologyVoid] — Topology of the Void, the zero-balance node named on the same board; pairs with the differenced encoding $x - y$.
+- [@mendez2026volumetricStorage] — prime-indexed volumetric storage, the other named companion; read it as the prime-addressed counterpart to signed-index filing.
 
 ## Practice
 

@@ -439,11 +439,11 @@ breaking spacetime; and human emergency still outranks every metaphor.
 - **Reference implementation:** run `npm run
   research:synthobs-human-omniversal-reality-bridge` from the repository root;
   the passing state is the 10/10 fixture lock.
-- @mendez2026digitsMaster — the nine-digits / ninety-nine-octaves map that
+- [@mendez2026digitsMaster] — the nine-digits / ninety-nine-octaves map that
   defines the octave grammar this note keys with $\Phi$.
-- @mendez2026stack — the AI-stack proposal that names this chapter's
+- [@mendez2026stack] — the AI-stack proposal that names this chapter's
   bridge/router filing as the inter-shelf routing apparatus.
-- @mendez2026catalog — the papers catalog that shelves this note (shelf 9)
+- [@mendez2026catalog] — the papers catalog that shelves this note (shelf 9)
   and defines the catalogue the humans here route for.
 
 ## Practice

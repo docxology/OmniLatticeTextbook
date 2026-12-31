@@ -180,9 +180,9 @@ The corpus files zero twice over: as **Net Zero**, an active equilibrium realise
 
 - The parent whitepaper: [Open the whitepaper](https://www.ssvibelandiaquestfest24x365.com/interfaces/whitepaper-surface.html?id=synthobs-holographic-singularity-crystal-2026-09) [@mendez2026singularityCrystal]; the standalone suite lives at [github.com/FractiAI/synthobs-holographic-singularity-crystal](https://github.com/FractiAI/synthobs-holographic-singularity-crystal).
 - The implementation companion: [Node k = 0 · Zero-Octave](https://www.ssvibelandiaquestfest24x365.com/ship-blog/zero-octave-node-k0) [@mendez2026zeroOctave], whose reference fixture the lab walks.
-- @mendez2026topologyVoid — the sibling paper on zero as balance point; read for the Part I lineage that the crystal inherits.
-- @mendez2026holographicRhyme — the four-pillar rhyme construct that engine shelf #20 explicitly follows on the shelf.
-- @mendez2026primeParity — the prime-parity anchor underlying the Prime Vault diagnostic's fixture set.
+- [@mendez2026topologyVoid] — the sibling paper on zero as balance point; read for the Part I lineage that the crystal inherits.
+- [@mendez2026holographicRhyme] — the four-pillar rhyme construct that engine shelf #20 explicitly follows on the shelf.
+- [@mendez2026primeParity] — the prime-parity anchor underlying the Prime Vault diagnostic's fixture set.
 
 ## Practice
 

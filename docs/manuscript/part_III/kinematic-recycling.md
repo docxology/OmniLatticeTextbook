@@ -381,9 +381,9 @@ psychophysics, not XR compression, and not space-weather causation.
   [@mendez2026setRecycling]; reference implementation:
   <https://github.com/FractiAI/synthobs-kinematic-set-recycling-truckee>
   (re-run via `npm run research:synthobs-kinematic-set-recycling-truckee`).
-- @mendez2026singularityCrystal — companion named by the paper: the net-zero
+- [@mendez2026singularityCrystal] — companion named by the paper: the net-zero
   ledger discipline that the zero-new-asset framing reuses.
-- @mendez2026topologyVoid — companion named by the paper: zero as equilibrium,
+- [@mendez2026topologyVoid] — companion named by the paper: zero as equilibrium,
   the reading we apply to the stationary state.
 - [@sec:part_0_octave-map] — the two octave conventions used in
   [@eq:part_III_kinematic-recycling_octave-ladder], discussed at length.

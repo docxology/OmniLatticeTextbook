@@ -370,13 +370,13 @@ sketch, not CoWoS package; roadmap language, not measured chip.
   <https://www.ssvibelandiaquestfest24x365.com/interfaces/whitepaper-surface.html?id=synthobs-cmos-protonic-99-octave-omni-lattice-2026-08>
   (ship-blog page: <https://www.ssvibelandiaquestfest24x365.com/ship-blog/cmos-protonic-99-octave>).
   No reference implementation is listed for this paper in the corpus digest.
-- @mendez2026tensorDecoupling — the tensor filing cabinet whose operator the
+- [@mendez2026tensorDecoupling] — the tensor filing cabinet whose operator the
   whitepaper's drift–diffusion/BEOL RC sketch sits beside.
-- @mendez2026catalog — the catalogue architecture that fixes what a "shelf"
+- [@mendez2026catalog] — the catalogue architecture that fixes what a "shelf"
   and an "octave" index in this corpus.
-- @mendez2026ship — the SS Vibelandia program frame and the ship-blog's
+- [@mendez2026ship] — the SS Vibelandia program frame and the ship-blog's
   pinned-note convention.
-- @mendez2026stack — where the bridge becomes the "lattice as the next AI
+- [@mendez2026stack] — where the bridge becomes the "lattice as the next AI
   layer" argument.
 
 ## Practice

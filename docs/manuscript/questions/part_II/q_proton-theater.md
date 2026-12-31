@@ -6,7 +6,7 @@ Linked chapter: [@sec:part_II_proton-theater].
 
 1. Which digit triggers the [**Proton Space**](#gl:proton-space) filing, which
    triggers the [**Electron Theater**](#gl:electron-theater) filing, and under
-   which constant is the pair filed? *(Answer: leading digit **1** — the Φ, ℏ
+   which constant is the pair filed? *(Answer: leading digit **1** — the Φ, $\hbar$
    mantissa talk context — triggers Proton Space; structural **2** — the
    sole-even prime, $2\pi$ — triggers Electron Theater; both are filed under
    El Gran Sol's Fractal constant $\Phi \approx 1.618$

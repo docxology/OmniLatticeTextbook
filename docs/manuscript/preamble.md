@@ -42,6 +42,10 @@ are not already setting them in config.yaml. -->
 
 % --- Code blocks (verbatim / listings fallback) ---
 \usepackage{fancyvrb}
+% Use the book's configured monospace font for Unicode in code comments.
+\ifdefined\setmonofont
+  \setmonofont[Scale=MatchLowercase]{DejaVu Sans Mono}
+\fi
 \usepackage{upquote}
 
 % --- Hyperlinks + cross-references (pandoc-crossref resolves the labels) ---

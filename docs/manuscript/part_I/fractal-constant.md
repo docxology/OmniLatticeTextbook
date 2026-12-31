@@ -203,7 +203,7 @@ against the odd-prime classes plotted in [@fig:part_I_prime-parity].
 ## Digit filing: Proton Space versus Electron Theater
 
 The proton-space · electron-theater paper translates the same dyad into *digit* language.
-Its filing rule: the "Leading digit **1** (Φ, ℏ mantissa talk) files as **Proton Space**;
+Its filing rule: the "Leading digit **1** (Φ, $\hbar$ mantissa talk) files as **Proton Space**;
 structural **2** (sole-even prime, 2π) files as **Electron Theater** — under El Gran Sol's
 Fractal constant **Φ ≈ 1.618**" [@mendez2026protonTheater]. The [**digit**](#gl:digit) 1 is
 a *leading* trigger (the mantissa talk around the reduced Planck constant $\hbar$), while

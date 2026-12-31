@@ -396,8 +396,8 @@ measured 100% noise suppression, or NOAA zero-crossing causation
 
 - **Whitepaper surface:** <https://www.ssvibelandiaquestfest24x365.com/interfaces/whitepaper-surface.html?id=synthobs-topology-of-the-void-2026-09> — the paper's own surface page [@mendez2026topologyVoid].
 - **Standalone suite:** <https://github.com/FractiAI/synthobs-topology-of-the-void> — the 9/9-locked reference implementation; re-run locally with `npm run research:synthobs-topology-of-the-void` [@mendez2026topologyVoid].
-- @mendez2026protonTheater — the Proton Space · Electron Theater note, the "$1 \leftrightarrow 2$ pair" Zero balances; read before this chapter's duality discussion.
-- @mendez2026volumetricStorage — the prime-indexed volumetric storage companion named by the note; see also [@sec:part_III_volumetric-storage].
+- [@mendez2026protonTheater] — the Proton Space · Electron Theater note, the "$1 \leftrightarrow 2$ pair" Zero balances; read before this chapter's duality discussion.
+- [@mendez2026volumetricStorage] — the prime-indexed volumetric storage companion named by the note; see also [@sec:part_III_volumetric-storage].
 - *Awareness vs brute-force* (<https://www.ssvibelandiaquestfest24x365.com/ship-blog/awareness-vs-brute-force>) — the note's application companion, explicitly *not* an engine pin [@mendez2026topologyVoid].
 
 ## Practice

@@ -321,11 +321,11 @@ human dignity are filed as outranking every metaphor.
 - **Companion July decode:** *Y-Chromosome Holographic* operator-translation
   whitepaper (codon gates and palindrome loops) —
   <https://www.ssvibelandiaquestfest24x365.com/interfaces/whitepaper-surface.html?id=synthobs-y-chromosome-holographic-2026-07>
-- @mendez2026digitsMaster — the digits-and-octaves map that defines the drawer
+- [@mendez2026digitsMaster] — the digits-and-octaves map that defines the drawer
   grammar and the exponent/subscript convention ambiguity.
-- @mendez2026holographicRhyme — the four-pillar holographic-rhyme family the
+- [@mendez2026holographicRhyme] — the four-pillar holographic-rhyme family the
   manifestation grammar extends.
-- @mendez2026zeroOctave — zero-anchor filing elsewhere in the corpus, the
+- [@mendez2026zeroOctave] — zero-anchor filing elsewhere in the corpus, the
   natural companion to the SRY phase origin.
 
 ## Practice

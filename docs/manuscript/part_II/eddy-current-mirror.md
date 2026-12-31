@@ -347,12 +347,12 @@ eddy currents as analogy only, Fair Exchange clause in force.
 - Standalone reference implementation:
   <https://github.com/FractiAI/synthobs-eddy-current-mirror> — the EGS
   Transduction Engine with its 9/9-passing suite; run it in the lab.
-- @mendez2026setRecycling — the Truckee kinematic sibling on engine shelf #21;
+- [@mendez2026setRecycling] — the Truckee kinematic sibling on engine shelf #21;
   read it for the discrete-time set-recycling cycle that precedes this chapter's
   continuous brake.
-- @mendez2026viscosityLight — the companion drag treatment; compare its
+- [@mendez2026viscosityLight] — the companion drag treatment; compare its
   viscosity framing of light with this chapter's eddy framing.
-- @mendez2026catalog — the corpus's statement of catalog architecture and the
+- [@mendez2026catalog] — the corpus's statement of catalog architecture and the
   honesty-first protocol that scopes every filing in this chapter.
 
 ## Practice

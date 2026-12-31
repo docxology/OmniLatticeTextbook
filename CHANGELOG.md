@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- Corrected numeric citations in Further Reading and the format gallery.
+  The PDF now uses the configured monospace font for code and inline math
+  for the reduced Planck constant and summation symbol in prose.
+
 - Restored textbook discovery by removing the six placeholder paper sections.
   The standalone check now covers the configured front matter, chapters,
   labs, questions, and appendices and rejects incomplete source lists.
