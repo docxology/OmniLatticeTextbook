@@ -330,13 +330,13 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-654-questions-part-i-q-topology-void-md
   source: docs/manuscript/questions/part_I/q_topology-void.md
-  needle: '*(Answer: $f(3) = 30$ and $f(-3) = -12$, so $\mathcal{B}[f](3) ='
+  needle: '*(Answer: $f(3) = 30$ and $f(-3) = -12$, so $\mathcal{B}{[f]}(3) ='
   value: -3
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-655-questions-part-i-q-topology-void-md
   source: docs/manuscript/questions/part_I/q_topology-void.md
-  needle: '*(Answer: $f(3) = 30$ and $f(-3) = -12$, so $\mathcal{B}[f](3) ='
+  needle: '*(Answer: $f(3) = 30$ and $f(-3) = -12$, so $\mathcal{B}{[f]}(3) ='
   value: -12
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.

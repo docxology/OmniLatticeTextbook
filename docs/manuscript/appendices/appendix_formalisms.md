@@ -85,7 +85,7 @@ Introduced in [@sec:part_I_fractal-constant], [@sec:part_I_higgs-awareness],
 | F-27 | Exponent octave (prime parity) | `[@eq:part_I_prime-parity_model]` | `[@sec:part_I_prime-parity]` | `octave_term(omega0, n, "exponent")` | $\Omega_n = \Phi^n\Omega_0$ restated for the prime-parity filing: growth at the golden-ratio rate per octave. |
 | F-28 | Subscript octave (prime parity) | `[@eq:part_I_prime-parity_subscript]` | `[@sec:part_I_prime-parity]` | `octave_term(omega0, n, "subscript")` | Fibonacci-ratio reading $\Omega^{\text{sub}}_n = \frac{F(n+1)}{F(n)}\Omega_0$. |
 | F-29 | Void pivot | `[@eq:part_I_topology-void_pivot]` | `[@sec:part_I_topology-void]` | `net_zero_balance(inflows, outflows)` | The filing "0 balances $\{1, 2\}$" — the zero octave settling the binary pair, with $\Phi$ filed alongside. |
-| F-30 | Even/odd reflection split | `[@eq:part_I_topology-void_model]` | `[@sec:part_I_topology-void]` | — | The operator $\mathcal{B}[f](x) = \tfrac{1}{2}(f(x) + f(-x))$ averages a signal with its own reflection through zero, extracting even and odd parts. |
+| F-30 | Even/odd reflection split | `[@eq:part_I_topology-void_model]` | `[@sec:part_I_topology-void]` | — | The operator $\mathcal{B}{[f]}(x) = \tfrac{1}{2}(f(x) + f(-x))$ averages a signal with its own reflection through zero, extracting even and odd parts. |
 | F-31 | Harmonic well | `[@eq:part_I_topology-void_well]` | `[@sec:part_I_topology-void]` | — | Standard mechanics $V(x) = \tfrac{1}{2}\kappa x^2$, $F = -\kappa x$, offered as the "dynamic equilibrium" interpretation. |
 
 

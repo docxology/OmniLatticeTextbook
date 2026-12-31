@@ -655,13 +655,13 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-234-labs-part-i-lab-topology-void-md
   source: docs/manuscript/labs/part_I/lab_topology-void.md
-  needle: '3$: compute $f(3) = 21$, $f(-3) = -21$, and $\mathcal{B}[f](3) ='
+  needle: '3$: compute $f(3) = 21$, $f(-3) = -21$, and $\mathcal{B}{[f]}(3) ='
   value: -3
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-235-labs-part-i-lab-topology-void-md
   source: docs/manuscript/labs/part_I/lab_topology-void.md
-  needle: '3$: compute $f(3) = 21$, $f(-3) = -21$, and $\mathcal{B}[f](3) ='
+  needle: '3$: compute $f(3) = 21$, $f(-3) = -21$, and $\mathcal{B}{[f]}(3) ='
   value: -21
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
@@ -685,7 +685,7 @@ facts:
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.
 - fact_id: evidence-239-labs-part-i-lab-topology-void-md
   source: docs/manuscript/labs/part_I/lab_topology-void.md
-  needle: '$x = 3$: $g(3) = 30$, $g(-3) = -12$, so $\mathcal{B}[g](3) = 9$ — exactly'
+  needle: '$x = 3$: $g(3) = 30$, $g(-3) = -12$, so $\mathcal{B}{[g]}(3) = 9$ — exactly'
   value: -12
   status: bound
   rationale: Displayed worked or documented value; bound to its source line for the evidence registry.

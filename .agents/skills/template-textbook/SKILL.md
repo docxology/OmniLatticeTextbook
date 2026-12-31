@@ -1,7 +1,7 @@
 ---
 name: template-textbook
 description: OmniLatticeTextbook manuscript engine — parts/chapters/labs/question banks from config.yaml, auto-numbering, deterministic figures, structural contract enforcement.
-version: 0.1.2
+version: 2026.12.31
 author: Daniel Ari Friedman
 license: Apache-2.0 AND CC-BY-4.0
 tags: [textbook, manuscript, scaffold, contract]

@@ -1,6 +1,19 @@
 # Changelog
 
+The [changelog](https://keepachangelog.com/) uses calendar versions for new
+development. Earlier releases retain their original version identifiers.
+
 ## [Unreleased]
+
+## [2026.12.31] (planned)
+
+### Changed
+
+- Separate the development version from book edition 0.1 and preserve the
+  0.1.2 PDF, source identity and checksum.
+- Check each generated figure reference against the retained build inputs.
+  Group the operator arguments in the topology examples so Markdown tools
+  distinguish their mathematical notation from links.
 
 ### Fixed
 
@@ -14,10 +27,6 @@
 - Restored textbook discovery by removing the six placeholder paper sections.
   The standalone check now covers the configured front matter, chapters,
   labs, questions, and appendices and rejects incomplete source lists.
-
-All notable changes to this project are documented here. The format is based on
-[Keep a Changelog](https://keepachangelog.com/) and this project adheres to
-[Semantic Versioning](https://semver.org/).
 
 ## 0.1.2 — 2026-09-08
 

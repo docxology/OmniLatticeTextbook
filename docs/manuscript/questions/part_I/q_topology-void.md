@@ -23,9 +23,9 @@ Linked chapter: [@sec:part_I_topology-void].
 
 ## Application
 
-4. For $f(x) = x^3 - 2x + x^2$, compute $\mathcal{B}[f](3)$ using
+4. For $f(x) = x^3 - 2x + x^2$, compute $\mathcal{B}{[f]}(3)$ using
    [@eq:part_I_topology-void_model] and identify which component survives.
-   *(Answer: $f(3) = 30$ and $f(-3) = -12$, so $\mathcal{B}[f](3) =
+   *(Answer: $f(3) = 30$ and $f(-3) = -12$, so $\mathcal{B}{[f]}(3) =
    \tfrac{1}{2}(30 - 12) = 9$; the even part $x^2$ survives and the odd part
    $x^3 - 2x$ is sunk to zero by phase cancellation.)*
 5. A sample $\{+5, -5, +2, -2\}$ is passed to

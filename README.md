@@ -201,7 +201,7 @@ mocks.
 The [manuscript configuration](docs/manuscript/config.yaml) enables **PDF,
 HTML, EPUB, and DOCX**. Follow the [pinned build guide](docs/rendering.md)
 to build a fresh edition in `output/`. The
-[current PDF edition](rendered/reader-v0.1.2/OmniLatticeTextbook_combined.pdf)
+[retained 0.1.2 PDF](rendered/reader-v0.1.2/OmniLatticeTextbook_combined.pdf)
 is available with its [source and checksum](rendered/reader-v0.1.2/README.md).
 
 For the earlier edition, read the

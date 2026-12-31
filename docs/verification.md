@@ -12,8 +12,9 @@ python -m pytest -q
 | --- | --- |
 | Tests | `python -m pytest -q` |
 | Manuscript sources | the ordered book files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
+| Generated figures | The source gate checks chapter and appendix image paths against `rendered/build-snapshot/figures/`. The [clean build](rendering.md) stages these files under `output/figures/` and creates a temporary `docs/output` link. |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `0.1.2` is consistent across metadata files |
+| Versioning | planned CalVer `2026.12.31` agrees across software and manuscript metadata for edition `0.1` |
 
 ## Expected results
 

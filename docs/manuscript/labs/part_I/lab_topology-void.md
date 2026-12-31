@@ -35,13 +35,13 @@ operator is honest bookkeeping — nothing more, and nothing hidden.
    observed output side by side.
 2. **Balance an odd signal.** Take $f(x) = x^3 - 2x$ and evaluate the
    zero-balance operator of [@eq:part_I_topology-void_model] by hand at $x =
-   3$: compute $f(3) = 21$, $f(-3) = -21$, and $\mathcal{B}[f](3) =
+   3$: compute $f(3) = 21$, $f(-3) = -21$, and $\mathcal{B}{[f]}(3) =
    \tfrac{1}{2}(21 - 21) = 0$. Repeat at $x = 0.5$: $f(0.5) = 0.125 - 1 =
    -0.875$, $f(-0.5) = 0.875$, balance $= 0$. Odd signals cancel at *every*
    point — that is the phase cancellation the corpus names
    [@mendez2026topologyVoid].
 3. **Balance a mixed signal.** Add an even term: $g(x) = x^3 - 2x + x^2$. At
-   $x = 3$: $g(3) = 30$, $g(-3) = -12$, so $\mathcal{B}[g](3) = 9$ — exactly
+   $x = 3$: $g(3) = 30$, $g(-3) = -12$, so $\mathcal{B}{[g]}(3) = 9$ — exactly
    the surviving even part $x^2\big|_{3} = 9$. The operator sinks the odd
    component and preserves the even one.
 4. **Exercise the noise sink.** Pair a symmetric sample $\{+5, -5, +2, -2\}$

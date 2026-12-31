@@ -29,8 +29,16 @@ def test_validation_list_follows_book_order(name: str) -> None:
 def test_standalone_gate_rejects_shadow_and_omission(tmp_path: Path) -> None:
     book = tmp_path / "docs/manuscript"
     shutil.copytree(BOOK, book)
+    snapshot = Path("rendered/build-snapshot/figures")
+    shutil.copytree(ROOT / snapshot, tmp_path / snapshot)
     cmd = [sys.executable, "-S", str(ROOT / ".github/scripts/check_manuscript.py"), "--root", str(tmp_path)]
     subprocess.run(cmd, check=True, capture_output=True)
+    figure = tmp_path / snapshot / "gallery/gallery_line.png"
+    missing = figure.rename(figure.with_suffix(".missing"))
+    failed = subprocess.run(cmd, capture_output=True, text=True)
+    assert failed.returncode == 1 and "manuscript.figure_inputs" in failed.stderr
+    assert "gallery_line.png" in failed.stdout
+    missing.rename(figure)
     shadow = book / "01_introduction.md"
     shadow.write_text("# Introduction", encoding="utf-8")
     failed = subprocess.run(cmd, capture_output=True, text=True)
