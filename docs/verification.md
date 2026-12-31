@@ -3,13 +3,15 @@
 Run these checks from a clean checkout:
 
 ```bash
+python .github/scripts/check_manuscript.py
+uv run --locked --extra dev python -m pytest .github/scripts/test_book_sources.py -q
 python -m pytest -q
 ```
 
 | Surface | Verified by |
 | --- | --- |
 | Tests | `python -m pytest -q` |
-| Manuscript sources | files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
+| Manuscript sources | the ordered book files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
 | Documentation | `docs/` pages and local links resolve |
 | Versioning | version `0.1.2` is consistent across metadata files |
 

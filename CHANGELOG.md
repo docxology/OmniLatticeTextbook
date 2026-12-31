@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Restored textbook discovery by removing the six placeholder paper sections.
+  The standalone check now covers the configured front matter, chapters,
+  labs, questions, and appendices and rejects incomplete source lists.
+
 All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](https://semver.org/).
