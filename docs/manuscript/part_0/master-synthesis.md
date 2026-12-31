@@ -91,7 +91,7 @@ $$ \Omega_n \;=\; \underbrace{\Phi^{\,n}\,\Omega_0}_{\text{exponent reading}} \q
 Table: Parameters of the octave indexing law. {#tbl:part_0_master-synthesis_octave_index}
 
 | Symbol | Meaning | Units | Exponent reading | Subscript reading |
-| ------ | ------- | ----- | ---------------- | ----------------- |
+| ------ | ------------ | ---------- | -------------- | --------------- |
 | $\Omega_n$ | address of octave $n$ on the scale | arbitrary units | grows without bound | approaches $\Phi\,\Omega_0$ |
 | $\Omega_0$ | base frequency (the zero drawer) | arbitrary units | chosen reference | chosen reference |
 | $n$ | octave index, $1 \le n \le 99$ | — | exponent | subscript |
@@ -106,7 +106,7 @@ The master synthesis's operational core is the **Cascade** — a five-step, top-
 Table: The five tiers of the Cascade, with their filing content and honesty status. {#tbl:part_0_master-synthesis_cascade}
 
 | Tier | Octave band (as filed) | Content filed | Honesty status (per the paper) |
-| ---- | ---------------------- | ------------- | ------------------------------ |
+| ------------ | -------------- | ------------------ | ------------------------- |
 | The Pulse | top octaves | higher omniverse undergoing alignment | "Omniversal Convergence Now" — a discussion label, **not prophecy** |
 | The Sun transmits | mid-high octaves | solar active regions as "antennae" | AR3664 "The Colossus", AR3697 "The Resonator" — **fixture/bulletin labels**, antenna *stories* |
 | The planet adjusts | mid octaves | jet streams, storms, seismic activity | filed "in the story" on the same board |

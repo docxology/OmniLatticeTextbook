@@ -43,7 +43,7 @@ Introduced in [@sec:part_0_orientation], [@sec:part_0_living-pem],
 [@sec:part_0_master-synthesis].
 
 | # | Formalism | Label | Chapter | Backing model function | Meaning |
-|---|-----------|-------|---------|------------------------|---------|
+|------|------------------|-----------------|---------------|------------------|--------------------------------|
 | F-01 | EGS fractal constant | `[@eq:part_0_living-pem_phi_egs]` | `[@sec:part_0_living-pem]` | `phi_powers(1)` | The golden ratio $\Phi_{\mathrm{EGS}} \approx 1.618$ filed as the corpus's engineering-scale constant, "not a CODATA replacement". |
 | F-02 | Catalog register size | `[@eq:part_0_living-pem_catalog]` | `[@sec:part_0_living-pem]` | `catalog_size()` | Register capacity $|\mathcal{C}| = O \times D = 99 \times 81 = 8019$ bins. |
 | F-03 | Reciprocal balance | `[@eq:part_0_living-pem_balance]` | `[@sec:part_0_living-pem]` | `net_zero_balance(inflows, outflows)` | Net balance $B = \sum I_i - \sum O_j$ with the Fair-Exchange settlement target $B = 0$. |
@@ -70,7 +70,7 @@ Introduced in [@sec:part_I_fractal-constant], [@sec:part_I_higgs-awareness],
 [@sec:part_I_prime-parity], and [@sec:part_I_topology-void].
 
 | # | Formalism | Label | Chapter | Backing model function | Meaning |
-|---|-----------|-------|---------|------------------------|---------|
+|------|------------------|-----------------|---------------|------------------|--------------------------------|
 | F-16 | Golden-ratio identity | `[@eq:part_I_fractal-constant_phi-identity]` | `[@sec:part_I_fractal-constant]` | — | $\Phi^2 = \Phi + 1$: each power of $\Phi$ is the sum of the two before it — the exact handle on the corpus's "fractal" self-similarity. |
 | F-17 | Octave term, both conventions | `[@eq:part_I_fractal-constant_octave-term]` | `[@sec:part_I_fractal-constant]` | `octave_term(omega0, n, convention)` | The exponent/subscript pair $\Omega^{\text{exp}}_n = \Phi^n\Omega_0$ and $\Omega^{\text{sub}}_n = \varphi_{\mathrm{fib}}(n)\Omega_0$, recording both printed readings. |
 | F-18 | Palindrome growth | `[@eq:part_I_fractal-constant_palindrome]` | `[@sec:part_I_fractal-constant]` | `phi_powers(n)` | Palindrome filings grow as $P_n = P_0\Phi^n$ — catalog octaves, not random drift labels. |
@@ -100,7 +100,7 @@ Introduced in [@sec:part_II_crystalline-field],
 [@sec:part_II_viscosity-light].
 
 | # | Formalism | Label | Chapter | Backing model function | Meaning |
-|---|-----------|-------|---------|------------------------|---------|
+|------|------------------|-----------------|---------------|------------------|--------------------------------|
 | F-32 | Access-crystal facets | `[@eq:part_II_crystalline-field_facet]` | `[@sec:part_II_crystalline-field]` | — | The identity $d = v \cdot t$ with access time $\tau = d/v$: speed, distance, and time read as three facets of one "access crystal". |
 | F-33 | Crystal octave term | `[@eq:part_II_crystalline-field_crystal]` | `[@sec:part_II_crystalline-field]` | `octave_term(omega0, n, convention)` | $\Omega_n = \Phi^n\Omega_0$ with both printed conventions implemented in the backbone. |
 | F-34 | Landauer rail | `[@eq:part_II_crystalline-field_landauer]` | `[@sec:part_II_crystalline-field]` | — | $E_{\min} = k_B T \ln 2$, the standard Landauer bound, adopted by literature reference rather than re-derivation. |
@@ -142,7 +142,7 @@ Introduced in [@sec:part_III_cmos-protonic], [@sec:part_III_frontiers],
 [@sec:part_III_y-chromosome].
 
 | # | Formalism | Label | Chapter | Backing model function | Meaning |
-|---|-----------|-------|---------|------------------------|---------|
+|------|------------------|-----------------|---------------|------------------|--------------------------------|
 | F-59 | Shelf map | `[@eq:part_III_cmos-protonic_shelf-map]` | `[@sec:part_III_cmos-protonic]` | — | $\mathrm{file}(d)$: a binary CMOS gate files at octave tier 1; protonic multi-state devices file across bands $2 \ldots 99$. |
 | F-60 | Protonic ladder | `[@eq:part_III_cmos-protonic_ladder]` | `[@sec:part_III_cmos-protonic]` | `octave_term(omega0, n, convention)` | Both $\Omega$ conventions stated for the 99-octave shelf ladder. |
 | F-61 | Device capacity | `[@eq:part_III_cmos-protonic_capacity]` | `[@sec:part_III_cmos-protonic]` | — | $C = \log_2 m$ bits per $m$-state device — the capacity reading of the shelf map. |

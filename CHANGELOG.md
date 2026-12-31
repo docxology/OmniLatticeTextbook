@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Wrapped long reference labels in PDF tables and reserved space for
+  section numbers and running heads. Adjusted the column widths in the
+  Master Synthesis chapter, the formalism tables, and the index.
 - Corrected numeric citations in Further Reading and the format gallery.
   The PDF now uses the configured monospace font for code and inline math
   for the reduced Planck constant and summation symbol in prose.

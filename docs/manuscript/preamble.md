@@ -16,6 +16,21 @@ are not already setting them in config.yaml. -->
 % --- Tables (pandoc + pandoc-crossref emit booktabs/longtable) ---
 \usepackage{booktabs}
 \usepackage{longtable}
+% Allow literal cross-reference labels to wrap without changing their text.
+\ExplSyntaxOn
+\cs_new_protected:Npn \booktablecode #1
+  {
+    \tl_if_in:nnTF {#1} {@}
+      {\breaktt{#1}}
+      {\booktexttt{#1}}
+  }
+\ExplSyntaxOff
+\AddToHook{env/longtable/begin}{%
+  \ifdefined\breaktt
+    \let\booktexttt\texttt
+    \let\texttt\booktablecode
+  \fi
+}
 \usepackage{array}
 \usepackage{multirow}
 
@@ -63,9 +78,16 @@ are not already setting them in config.yaml. -->
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\leftmark}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
 \fancyhead[R]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
+
+% Reserve space for three-digit section numbers in the article contents.
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.5em}{}{}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.5em}{3.6em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{6.1em}{4.6em}}
+\makeatother
 
 % --- Line spacing (modest; keep in sync with config.yaml layout.line_height) ---
 \setstretch{1.15}
