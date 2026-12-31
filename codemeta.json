@@ -14,10 +14,10 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/OmniLatticeTextbook",
-  "dateModified": "2026-07-12",
+  "dateModified": "2026-12-31",
   "identifier": "",
   "keywords": [],
   "license": "https://spdx.org/licenses/Apache-2.0",
   "name": "The Infinite Octaves Omni-Lattice Textbook",
-  "version": "0.1.2"
+  "version": "2026.12.31"
 }

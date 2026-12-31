@@ -26,7 +26,7 @@ book:
   author: "Daniel Ari Friedman"
   orcid: "0000-0001-6232-9096"
   edition: "0.1"
-  version: "0.1.2"  # software/deposit version — matches CITATION.cff and .zenodo.json
+  version: "2026.12.31"  # software/deposit version — matches CITATION.cff and .zenodo.json
   year: 2026
   language: "en"
   license: "CC BY 4.0"
@@ -373,7 +373,7 @@ llm:
 
 paper:
   title: "OmniLatticeTextbook"
-  version: "0.1.2"
+  version: "2026.12.31"
 # Standalone validation follows the book order declared above.
 files:
   - front_matter.md

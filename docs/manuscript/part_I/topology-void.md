@@ -196,7 +196,7 @@ the operator with standard mathematics, clearly marked as the book's rendering
 rather than a corpus equation. Any signal $f$ splits uniquely into an even part
 and an odd part about zero:
 
-$$ \mathcal{B}[f](x) \;=\; \frac{1}{2}\bigl(f(x) + f(-x)\bigr) \;=\; f_{\mathrm{even}}(x), \qquad f_{\mathrm{odd}}(x) \;=\; \frac{1}{2}\bigl(f(x) - f(-x)\bigr) $$ {#eq:part_I_topology-void_model}
+$$ \mathcal{B}{[f]}(x) \;=\; \frac{1}{2}\bigl(f(x) + f(-x)\bigr) \;=\; f_{\mathrm{even}}(x), \qquad f_{\mathrm{odd}}(x) \;=\; \frac{1}{2}\bigl(f(x) - f(-x)\bigr) $$ {#eq:part_I_topology-void_model}
 
 Reading [@eq:part_I_topology-void_model]: the operator $\mathcal{B}$
 *averages the signal with its own reflection through zero*. For a purely odd
@@ -214,7 +214,7 @@ collected in [@tbl:part_I_topology-void_parameters].
 | ------ | ------- | ------ |
 | $f$ | signal filed for balancing | real-valued function |
 | $f(x)$, $f(-x)$ | value and its reflection through zero | real numbers |
-| $\mathcal{B}[f](x)$ | balanced output (the even part) | real numbers |
+| $\mathcal{B}{[f]}(x)$ | balanced output (the even part) | real numbers |
 | $f_{\mathrm{odd}}(x)$ | odd part — the component cancellation sinks | real numbers |
 
 In the catalog reading we find most natural, the operator is the *executable
@@ -291,7 +291,7 @@ terms are odd, the last is even.
 **Step 2 — reflect and average at $x = 3$.** Then $f(3) = 27 - 6 + 9 = 30$ and
 $f(-3) = -27 + 6 + 9 = -12$. By [@eq:part_I_topology-void_model]:
 
-$$\mathcal{B}[f](3) = \tfrac{1}{2}\bigl(30 + (-12)\bigr) = 9.$$
+$$\mathcal{B}{[f]}(3) = \tfrac{1}{2}\bigl(30 + (-12)\bigr) = 9.$$
 
 **Step 3 — identify what survived.** The even part alone gives
 $f_{\mathrm{even}}(3) = x^2\big|_{x=3} = 9$ — exactly the operator's output. The
@@ -402,7 +402,7 @@ measured 100% noise suppression, or NOAA zero-crossing causation
 
 ## Practice
 
-1. By hand, compute $\mathcal{B}[f](2)$ for $f(x) = x^3 - 2x + x^2$ using
+1. By hand, compute $\mathcal{B}{[f]}(2)$ for $f(x) = x^3 - 2x + x^2$ using
    [@eq:part_I_topology-void_model], and check the result equals the even part
    $x^2$ evaluated at $2$. Then verify with two lines of Python.
 2. Classify each of $x^5$, $x^2\cos x$, $x\sin x$, $4 + x^4$ as sunk or

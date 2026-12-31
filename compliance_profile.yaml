@@ -45,13 +45,23 @@ manuscript:
   bibliography: docs/manuscript/references.bib
   render_manifest: output/manuscript/render_manifest.json
 
+# docs/output is a temporary build link. The standalone gate verifies
+# every referenced figure against the snapshot before rendering.
+links:
+  generated_prefixes:
+    - output/
+    - docs/output/figures/
+
 versioning:
-  scheme: semver-or-calver
+  scheme: calver
   sources:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
+    - src/textbook/__init__.py
+    - codemeta.json
+    - .zenodo.json
+    - docs/manuscript/config.yaml
 
 api_docs:
   directory: docs/api

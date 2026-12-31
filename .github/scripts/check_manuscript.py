@@ -272,6 +272,9 @@ def validate_sources(root: Path) -> tuple[list[str], list[str], dict[str, str]]:
     missing: list[str] = []
     placeholders: list[str] = []
     escaping: list[str] = []
+    snapshot = root.resolve() / "rendered/build-snapshot/figures"
+    bad_figures: list[str] = []
+    figures: set[str] = set()
     hashes: dict[str, str] = {}
     for name in names:
         candidate = (base / name).resolve()
@@ -286,7 +289,25 @@ def validate_sources(root: Path) -> tuple[list[str], list[str], dict[str, str]]:
         text = candidate.read_text(encoding="utf-8", errors="replace")
         if PLACEHOLDER.search(text):
             placeholders.append(name)
+        # Chapters and appendices refer to the temporary docs/output link
+        # created by the clean reader build. Verify its *inputs* even when
+        # that link and output directory are absent from the checkout.
+        for target in re.findall(r"\]\(([^()\s]*output/figures/[^()]*)\)", text):
+            match = re.fullmatch(r"\.\./\.\./output/figures/([\w-]+(?:/[\w-]+)*\.png)", target)
+            if not match or candidate.parent.parent != base_resolved:
+                bad_figures.append(f"{name}: {target}")
+                continue
+            image = snapshot / match[1]
+            if image.resolve() != image or not image.is_file() or not image.stat().st_size:
+                bad_figures.append(f"{name}: {target}")
+            else:
+                figures.add(match[1])
         hashes[name] = sha256(candidate)
+    check(
+        "manuscript.figure_inputs",
+        ", ".join(bad_figures) or f"{len(figures)} retained build figure(s)",
+        ok=bool(figures) and not bad_figures,
+    )
     check(
         "manuscript.files.inside",
         ", ".join(escaping) or "all sections stay inside docs/manuscript/",

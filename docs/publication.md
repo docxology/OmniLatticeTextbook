@@ -34,7 +34,7 @@ HTML, DOCX and EPUB together with its source and validation records. Use the
 - Author: Daniel Ari Friedman (FractiAI) — synthesising the engine papers of
   Prudencio Mendez (SS Vibelandia · SynthOBS Autonomous Agent Program)
 - Source repository: [docxology/OmniLatticeTextbook](https://github.com/docxology/OmniLatticeTextbook)
-- Config version: `0.1.2` (software/deposit version declared in
+- Planned software version `2026.12.31` for book edition `0.1` (declared in
   `docs/manuscript/config.yaml`)
 - **DOI: none yet** — see below.
 
