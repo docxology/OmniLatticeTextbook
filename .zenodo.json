@@ -9,13 +9,6 @@
   "description": "Source code for The Infinite Octaves Omni-Lattice Textbook.",
   "keywords": [],
   "license": "Apache-2.0",
-  "related_identifiers": [
-    {
-      "identifier": "",
-      "relation": "isVersionOf",
-      "scheme": "doi"
-    }
-  ],
   "title": "The Infinite Octaves Omni-Lattice Textbook",
   "upload_type": "software",
   "version": "0.1.2"
