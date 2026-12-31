@@ -11,6 +11,24 @@
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+# src-layout packages are discovered under src/; declare the shared helper
+# modules explicitly so packaging does not pick up src/__init__.py as a
+# top-level module.
+py-modules = [
+    "textbook_io",
+    "textbook_logging",
+    "textbook_paths",
+    "textbook_visuals",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+visualization = ["gallery_specs.yaml"]
+mermaid = ["diagram_specs.yaml"]
+
 [project]
 name = "omnilattice-textbook"
 version = "2026.12.31"
